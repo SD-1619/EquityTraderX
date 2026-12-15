@@ -1,0 +1,17 @@
+{
+  "A": {
+    "status": "stopped",
+    "last_cycle": "",
+    "timestamp": "2026-03-30T16:42:47.695589"
+  },
+  "B": {
+    "status": "stopped",
+    "last_cycle": "",
+    "timestamp": "2026-03-30T16:42:47.696589"
+  },
+  "C": {
+    "status": "stopped",
+    "last_cycle": "",
+    "timestamp": "2026-03-30T16:42:47.697591"
+  }
+}

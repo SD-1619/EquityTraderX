@@ -1,0 +1,11 @@
+# Dashboard-only requirements for Streamlit Community Cloud.
+# Does NOT include langgraph/langchain/crewai/yfinance - the dashboard
+# renders entirely from the SQLite DB and does not need the trading engine.
+# Tested with Python 3.12
+
+streamlit==1.55.0
+pandas==2.3.3
+plotly==6.6.0
+pyyaml==6.0.3
+python-dotenv==1.2.2
+numpy==2.4.3

@@ -1,0 +1,19 @@
+rotation_order:
+  - AAPL  # Big Tech
+  - MSFT  # Big Tech
+  - GOOGL # Big Tech
+  - AMZN  # Big Tech
+  - NVDA  # Big Tech
+  - TSLA  # EV
+  - RIVN  # EV
+  - LCID  # EV
+
+sectors:
+  AAPL: "Big Tech"
+  MSFT: "Big Tech"
+  GOOGL: "Big Tech"
+  AMZN: "Big Tech"
+  NVDA: "Big Tech"
+  TSLA: "EV"
+  RIVN: "EV"
+  LCID: "EV"

@@ -1,0 +1,15 @@
+# Engineering Crew framework
+# Versions confirmed via `uv tool list -v` and crewai's own package metadata
+# (crewai-tools is declared as crewai's "tools" extra, pinned to the same version).
+crewai==1.9.3
+crewai-tools==1.9.3
+
+# Utilities (confirmed installed alongside crewai; used directly by engineering_crew/main.py
+# for python-dotenv, and as crewai's own transitive dependencies for pyyaml/pydantic)
+python-dotenv==1.1.1
+PyYAML==6.0.3
+pydantic==2.11.10
+
+# Testing (pinned to the version used elsewhere in this project for consistency;
+# no dedicated Layer 1 test environment with a verified pytest version exists on this machine)
+pytest==9.0.2

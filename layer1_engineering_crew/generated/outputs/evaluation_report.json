@@ -1,0 +1,30 @@
+{
+  "timestamp": "2026-03-30T17:06:28.638115",
+  "comparison": {
+    "configs": {
+      "A": {
+        "total_return": 0.1033,
+        "sharpe_ratio": 13.4759,
+        "alpha": 0.004581,
+        "avg_groundedness": 5.3167,
+        "veto_rate": 0.0333
+      },
+      "B": {
+        "total_return": 0.2117,
+        "sharpe_ratio": 19.4184,
+        "alpha": 0.057299,
+        "avg_groundedness": 6.1567,
+        "veto_rate": 0.0333
+      },
+      "C": {
+        "total_return": 0.1003,
+        "sharpe_ratio": 13.2321,
+        "alpha": 0.035351,
+        "avg_groundedness": 5.4767,
+        "veto_rate": 0.0
+      }
+    },
+    "winner": "B",
+    "winner_reasoning": "Best Sharpe ratio: 19.418"
+  }
+}

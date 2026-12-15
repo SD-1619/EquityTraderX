@@ -1,0 +1,42 @@
+# config/models.yaml - reference copy
+# Model IDs change over time. Verify against provider docs before first live run.
+# These are starter defaults for the generated Layer 2 project.
+
+configs:
+  A:
+    name: "All Claude"
+    description: "Homogeneous - Claude Sonnet 4.6 for all agents"
+    agents:
+      news_analyst: "claude-sonnet-4-6"
+      fundamentals_analyst: "claude-sonnet-4-6"
+      technical_analyst: "claude-sonnet-4-6"
+      coordinator: "claude-sonnet-4-6"
+      risk_manager: "claude-sonnet-4-6"
+      reflection: "claude-sonnet-4-6"
+      researcher: "claude-sonnet-4-6"
+
+  B:
+    name: "All GPT-4o"
+    description: "Homogeneous - GPT-4o for all agents"
+    agents:
+      news_analyst: "gpt-4o"
+      fundamentals_analyst: "gpt-4o"
+      technical_analyst: "gpt-4o"
+      coordinator: "gpt-4o"
+      risk_manager: "gpt-4o"
+      reflection: "gpt-4o"
+      researcher: "gpt-4o"
+
+  C:
+    name: "Mixed"
+    description: "Best-of-breed - each agent assigned to most suitable model"
+    agents:
+      news_analyst: "claude-sonnet-4-6"
+      fundamentals_analyst: "gemini/gemini-2.5-pro"
+      technical_analyst: "gpt-4o"
+      coordinator: "gpt-4o"
+      risk_manager: "claude-sonnet-4-6"
+      reflection: "claude-sonnet-4-6"
+      researcher: "claude-sonnet-4-6"
+
+default_config: "A"

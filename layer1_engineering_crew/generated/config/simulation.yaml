@@ -1,0 +1,11 @@
+starting_capital: 100000.0
+risk_limits:
+  max_position_pct: 0.15
+  max_sector_pct: 0.40
+  min_cash_pct: 0.05
+trade_size_pct: 0.10  # 10% of portfolio per trade
+market_hours:
+  start: "10:00"
+  end: "16:00"
+  timezone: "US/Eastern"
+cycle_interval_minutes: 60
