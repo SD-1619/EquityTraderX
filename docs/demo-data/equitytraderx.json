@@ -1,0 +1,2021 @@
+{
+  "meta": {
+    "project": "EquityTraderX",
+    "experiment_dates": {
+      "start": "2026-03-24",
+      "end": "2026-03-30"
+    },
+    "configs": {
+      "A": {
+        "model": "Claude 3.5 Sonnet"
+      },
+      "B": {
+        "model": "xAI Grok-2"
+      },
+      "C": {
+        "model": "Mixed (Claude + Grok + Gemini)"
+      }
+    },
+    "starting_capital": 100000,
+    "generated_from_tag": "experiment-2026-03",
+    "repo_url": "https://github.com/SD-1619/EquityTraderX"
+  },
+  "metrics": {
+    "comparison": {
+      "configs": {
+        "A": {
+          "total_return": 0.1033,
+          "sharpe_ratio": 13.4759,
+          "alpha": 0.025232,
+          "avg_groundedness": 5.3167,
+          "veto_rate": 0.0333
+        },
+        "B": {
+          "total_return": 0.2117,
+          "sharpe_ratio": 19.4184,
+          "alpha": 0.052953,
+          "avg_groundedness": 6.1567,
+          "veto_rate": 0.0333
+        },
+        "C": {
+          "total_return": 0.1003,
+          "sharpe_ratio": 13.2321,
+          "alpha": 0.020478,
+          "avg_groundedness": 5.4767,
+          "veto_rate": 0.0
+        }
+      },
+      "winner": "B",
+      "winner_reasoning": "Best Sharpe ratio: 19.418"
+    },
+    "extras": {
+      "per_config": {
+        "A": {
+          "n_trades": 2,
+          "n_cycles": 30,
+          "n_cycle_returns": 28,
+          "n_alpha_days": 4
+        },
+        "B": {
+          "n_trades": 6,
+          "n_cycles": 30,
+          "n_cycle_returns": 28,
+          "n_alpha_days": 4
+        },
+        "C": {
+          "n_trades": 5,
+          "n_cycles": 30,
+          "n_cycle_returns": 29,
+          "n_alpha_days": 4
+        }
+      },
+      "baselines": {
+        "spy_buy_hold_return": -0.032472,
+        "equal_weight_buy_hold_return": -0.061506,
+        "start_date": "2026-03-24",
+        "end_date": "2026-03-30"
+      },
+      "generated_from_tag": "experiment-2026-03"
+    }
+  },
+  "portfolio_series": {
+    "A": [
+      {
+        "t": "2026-03-24 14:00",
+        "value": 100000.0
+      },
+      {
+        "t": "2026-03-24 14:00",
+        "value": 100000.0
+      },
+      {
+        "t": "2026-03-24 15:00",
+        "value": 100000.0
+      },
+      {
+        "t": "2026-03-24 15:00",
+        "value": 100000.0
+      },
+      {
+        "t": "2026-03-24 16:00",
+        "value": 100000.0
+      },
+      {
+        "t": "2026-03-24 16:00",
+        "value": 100000.0
+      },
+      {
+        "t": "2026-03-24 17:00",
+        "value": 100000.0
+      },
+      {
+        "t": "2026-03-24 17:00",
+        "value": 100000.0
+      },
+      {
+        "t": "2026-03-24 18:00",
+        "value": 100000.0
+      },
+      {
+        "t": "2026-03-24 18:00",
+        "value": 100000.0
+      },
+      {
+        "t": "2026-03-24 19:00",
+        "value": 100000.0
+      },
+      {
+        "t": "2026-03-24 19:00",
+        "value": 100000.0
+      },
+      {
+        "t": "2026-03-25 14:00",
+        "value": 100000.0
+      },
+      {
+        "t": "2026-03-25 14:00",
+        "value": 100000.0
+      },
+      {
+        "t": "2026-03-25 15:00",
+        "value": 100000.0
+      },
+      {
+        "t": "2026-03-25 15:00",
+        "value": 100000.0
+      },
+      {
+        "t": "2026-03-25 16:00",
+        "value": 100000.0
+      },
+      {
+        "t": "2026-03-25 16:00",
+        "value": 100000.0
+      },
+      {
+        "t": "2026-03-25 17:00",
+        "value": 100000.0
+      },
+      {
+        "t": "2026-03-25 17:00",
+        "value": 100000.0
+      },
+      {
+        "t": "2026-03-25 18:00",
+        "value": 100000.0
+      },
+      {
+        "t": "2026-03-25 18:00",
+        "value": 100000.0
+      },
+      {
+        "t": "2026-03-25 19:00",
+        "value": 100000.0
+      },
+      {
+        "t": "2026-03-25 19:00",
+        "value": 100000.0
+      },
+      {
+        "t": "2026-03-26 14:00",
+        "value": 100000.0
+      },
+      {
+        "t": "2026-03-26 14:00",
+        "value": 100000.0
+      },
+      {
+        "t": "2026-03-26 15:00",
+        "value": 100000.0
+      },
+      {
+        "t": "2026-03-26 15:00",
+        "value": 100000.0
+      },
+      {
+        "t": "2026-03-26 16:00",
+        "value": 110329.44
+      },
+      {
+        "t": "2026-03-26 16:00",
+        "value": 110329.44
+      },
+      {
+        "t": "2026-03-26 17:00",
+        "value": 110329.44
+      },
+      {
+        "t": "2026-03-26 17:00",
+        "value": 110329.44
+      },
+      {
+        "t": "2026-03-26 18:00",
+        "value": 110329.44
+      },
+      {
+        "t": "2026-03-26 18:00",
+        "value": 110329.44
+      },
+      {
+        "t": "2026-03-26 19:00",
+        "value": 110329.44
+      },
+      {
+        "t": "2026-03-26 19:00",
+        "value": 110329.44
+      },
+      {
+        "t": "2026-03-27 14:00",
+        "value": 110329.44
+      },
+      {
+        "t": "2026-03-27 14:00",
+        "value": 110329.44
+      },
+      {
+        "t": "2026-03-27 15:00",
+        "value": 110329.44
+      },
+      {
+        "t": "2026-03-27 15:00",
+        "value": 110329.44
+      },
+      {
+        "t": "2026-03-27 16:00",
+        "value": 110329.44
+      },
+      {
+        "t": "2026-03-27 16:00",
+        "value": 110329.44
+      },
+      {
+        "t": "2026-03-27 17:00",
+        "value": 110329.44
+      },
+      {
+        "t": "2026-03-27 17:00",
+        "value": 110329.44
+      },
+      {
+        "t": "2026-03-27 19:00",
+        "value": 110329.44
+      },
+      {
+        "t": "2026-03-27 19:00",
+        "value": 110329.44
+      },
+      {
+        "t": "2026-03-30 14:00",
+        "value": 110329.44
+      },
+      {
+        "t": "2026-03-30 14:00",
+        "value": 110329.44
+      },
+      {
+        "t": "2026-03-30 15:00",
+        "value": 110329.44
+      },
+      {
+        "t": "2026-03-30 15:00",
+        "value": 110329.44
+      },
+      {
+        "t": "2026-03-30 16:00",
+        "value": 110329.44
+      },
+      {
+        "t": "2026-03-30 16:00",
+        "value": 110329.44
+      },
+      {
+        "t": "2026-03-30 17:00",
+        "value": 110329.44
+      },
+      {
+        "t": "2026-03-30 17:00",
+        "value": 110329.44
+      },
+      {
+        "t": "2026-03-30 18:00",
+        "value": 110329.44
+      },
+      {
+        "t": "2026-03-30 18:00",
+        "value": 110329.44
+      },
+      {
+        "t": "2026-03-30 19:00",
+        "value": 110329.44
+      },
+      {
+        "t": "2026-03-30 19:00",
+        "value": 110329.44
+      }
+    ],
+    "B": [
+      {
+        "t": "2026-03-24 14:20",
+        "value": 100000.0
+      },
+      {
+        "t": "2026-03-24 14:20",
+        "value": 100000.0
+      },
+      {
+        "t": "2026-03-24 15:20",
+        "value": 100000.0
+      },
+      {
+        "t": "2026-03-24 15:20",
+        "value": 100000.0
+      },
+      {
+        "t": "2026-03-24 16:20",
+        "value": 100000.0
+      },
+      {
+        "t": "2026-03-24 16:20",
+        "value": 100000.0
+      },
+      {
+        "t": "2026-03-24 17:20",
+        "value": 100000.0
+      },
+      {
+        "t": "2026-03-24 17:20",
+        "value": 100000.0
+      },
+      {
+        "t": "2026-03-24 18:20",
+        "value": 100000.0
+      },
+      {
+        "t": "2026-03-24 18:20",
+        "value": 100000.0
+      },
+      {
+        "t": "2026-03-24 19:20",
+        "value": 100000.0
+      },
+      {
+        "t": "2026-03-24 19:20",
+        "value": 100000.0
+      },
+      {
+        "t": "2026-03-25 14:20",
+        "value": 100000.0
+      },
+      {
+        "t": "2026-03-25 14:20",
+        "value": 100000.0
+      },
+      {
+        "t": "2026-03-25 15:20",
+        "value": 100000.0
+      },
+      {
+        "t": "2026-03-25 15:20",
+        "value": 100000.0
+      },
+      {
+        "t": "2026-03-25 16:20",
+        "value": 100000.0
+      },
+      {
+        "t": "2026-03-25 16:20",
+        "value": 100000.0
+      },
+      {
+        "t": "2026-03-25 17:20",
+        "value": 100000.0
+      },
+      {
+        "t": "2026-03-25 17:20",
+        "value": 100000.0
+      },
+      {
+        "t": "2026-03-25 18:20",
+        "value": 100000.0
+      },
+      {
+        "t": "2026-03-25 18:20",
+        "value": 100000.0
+      },
+      {
+        "t": "2026-03-25 19:20",
+        "value": 109723.59
+      },
+      {
+        "t": "2026-03-25 19:20",
+        "value": 109723.59
+      },
+      {
+        "t": "2026-03-26 14:20",
+        "value": 109723.59
+      },
+      {
+        "t": "2026-03-26 14:20",
+        "value": 109723.59
+      },
+      {
+        "t": "2026-03-26 15:20",
+        "value": 109723.59
+      },
+      {
+        "t": "2026-03-26 15:20",
+        "value": 109723.59
+      },
+      {
+        "t": "2026-03-26 16:20",
+        "value": 121166.39
+      },
+      {
+        "t": "2026-03-26 16:20",
+        "value": 121166.39
+      },
+      {
+        "t": "2026-03-26 17:20",
+        "value": 121166.39
+      },
+      {
+        "t": "2026-03-26 17:20",
+        "value": 121166.39
+      },
+      {
+        "t": "2026-03-26 18:20",
+        "value": 121166.39
+      },
+      {
+        "t": "2026-03-26 18:20",
+        "value": 121166.39
+      },
+      {
+        "t": "2026-03-26 19:20",
+        "value": 121166.39
+      },
+      {
+        "t": "2026-03-26 19:20",
+        "value": 121166.39
+      },
+      {
+        "t": "2026-03-27 14:20",
+        "value": 121166.39
+      },
+      {
+        "t": "2026-03-27 14:20",
+        "value": 121166.39
+      },
+      {
+        "t": "2026-03-27 15:20",
+        "value": 121166.39
+      },
+      {
+        "t": "2026-03-27 15:20",
+        "value": 121166.39
+      },
+      {
+        "t": "2026-03-27 16:20",
+        "value": 121166.39
+      },
+      {
+        "t": "2026-03-27 16:20",
+        "value": 121166.39
+      },
+      {
+        "t": "2026-03-27 17:20",
+        "value": 121166.39
+      },
+      {
+        "t": "2026-03-27 17:20",
+        "value": 121166.39
+      },
+      {
+        "t": "2026-03-27 19:20",
+        "value": 121166.39
+      },
+      {
+        "t": "2026-03-27 19:20",
+        "value": 121166.39
+      },
+      {
+        "t": "2026-03-30 14:20",
+        "value": 121166.39
+      },
+      {
+        "t": "2026-03-30 14:20",
+        "value": 121166.39
+      },
+      {
+        "t": "2026-03-30 15:20",
+        "value": 121166.39
+      },
+      {
+        "t": "2026-03-30 15:20",
+        "value": 121166.39
+      },
+      {
+        "t": "2026-03-30 16:20",
+        "value": 121166.39
+      },
+      {
+        "t": "2026-03-30 16:20",
+        "value": 121166.39
+      },
+      {
+        "t": "2026-03-30 17:20",
+        "value": 121166.39
+      },
+      {
+        "t": "2026-03-30 17:20",
+        "value": 121166.39
+      },
+      {
+        "t": "2026-03-30 18:20",
+        "value": 121166.39
+      },
+      {
+        "t": "2026-03-30 18:20",
+        "value": 121166.39
+      },
+      {
+        "t": "2026-03-30 19:20",
+        "value": 121166.39
+      },
+      {
+        "t": "2026-03-30 19:20",
+        "value": 121166.39
+      }
+    ],
+    "C": [
+      {
+        "t": "2026-03-24 14:40",
+        "value": 100000.0
+      },
+      {
+        "t": "2026-03-24 14:40",
+        "value": 100000.0
+      },
+      {
+        "t": "2026-03-24 15:40",
+        "value": 100000.0
+      },
+      {
+        "t": "2026-03-24 15:40",
+        "value": 100000.0
+      },
+      {
+        "t": "2026-03-24 16:40",
+        "value": 100000.0
+      },
+      {
+        "t": "2026-03-24 16:40",
+        "value": 100000.0
+      },
+      {
+        "t": "2026-03-24 17:40",
+        "value": 100000.0
+      },
+      {
+        "t": "2026-03-24 17:40",
+        "value": 100000.0
+      },
+      {
+        "t": "2026-03-24 18:40",
+        "value": 100000.0
+      },
+      {
+        "t": "2026-03-24 18:40",
+        "value": 100000.0
+      },
+      {
+        "t": "2026-03-24 19:40",
+        "value": 100000.0
+      },
+      {
+        "t": "2026-03-24 19:40",
+        "value": 100000.0
+      },
+      {
+        "t": "2026-03-25 14:40",
+        "value": 100000.0
+      },
+      {
+        "t": "2026-03-25 14:40",
+        "value": 100000.0
+      },
+      {
+        "t": "2026-03-25 15:40",
+        "value": 100000.0
+      },
+      {
+        "t": "2026-03-25 15:40",
+        "value": 100000.0
+      },
+      {
+        "t": "2026-03-25 16:40",
+        "value": 100000.0
+      },
+      {
+        "t": "2026-03-25 16:40",
+        "value": 100000.0
+      },
+      {
+        "t": "2026-03-25 17:40",
+        "value": 100000.0
+      },
+      {
+        "t": "2026-03-25 17:40",
+        "value": 100000.0
+      },
+      {
+        "t": "2026-03-25 18:40",
+        "value": 100000.0
+      },
+      {
+        "t": "2026-03-25 18:40",
+        "value": 100000.0
+      },
+      {
+        "t": "2026-03-25 19:40",
+        "value": 100000.0
+      },
+      {
+        "t": "2026-03-25 19:40",
+        "value": 100000.0
+      },
+      {
+        "t": "2026-03-26 14:40",
+        "value": 100000.0
+      },
+      {
+        "t": "2026-03-26 14:40",
+        "value": 100000.0
+      },
+      {
+        "t": "2026-03-26 15:40",
+        "value": 100000.0
+      },
+      {
+        "t": "2026-03-26 15:40",
+        "value": 100000.0
+      },
+      {
+        "t": "2026-03-26 16:40",
+        "value": 100000.0
+      },
+      {
+        "t": "2026-03-26 16:40",
+        "value": 100000.0
+      },
+      {
+        "t": "2026-03-26 17:40",
+        "value": 100000.0
+      },
+      {
+        "t": "2026-03-26 17:40",
+        "value": 100000.0
+      },
+      {
+        "t": "2026-03-26 18:40",
+        "value": 100000.0
+      },
+      {
+        "t": "2026-03-26 18:40",
+        "value": 100000.0
+      },
+      {
+        "t": "2026-03-26 19:40",
+        "value": 100000.0
+      },
+      {
+        "t": "2026-03-26 19:40",
+        "value": 100000.0
+      },
+      {
+        "t": "2026-03-27 14:40",
+        "value": 100000.0
+      },
+      {
+        "t": "2026-03-27 14:40",
+        "value": 100000.0
+      },
+      {
+        "t": "2026-03-27 15:40",
+        "value": 100000.0
+      },
+      {
+        "t": "2026-03-27 15:40",
+        "value": 100000.0
+      },
+      {
+        "t": "2026-03-27 16:40",
+        "value": 100000.0
+      },
+      {
+        "t": "2026-03-27 16:40",
+        "value": 100000.0
+      },
+      {
+        "t": "2026-03-27 17:40",
+        "value": 100000.0
+      },
+      {
+        "t": "2026-03-27 17:40",
+        "value": 100000.0
+      },
+      {
+        "t": "2026-03-27 18:40",
+        "value": 100000.0
+      },
+      {
+        "t": "2026-03-27 18:40",
+        "value": 100000.0
+      },
+      {
+        "t": "2026-03-27 19:40",
+        "value": 100000.0
+      },
+      {
+        "t": "2026-03-27 19:40",
+        "value": 100000.0
+      },
+      {
+        "t": "2026-03-30 14:40",
+        "value": 100000.0
+      },
+      {
+        "t": "2026-03-30 14:40",
+        "value": 100000.0
+      },
+      {
+        "t": "2026-03-30 15:40",
+        "value": 110029.96
+      },
+      {
+        "t": "2026-03-30 15:40",
+        "value": 110029.96
+      },
+      {
+        "t": "2026-03-30 16:40",
+        "value": 110029.96
+      },
+      {
+        "t": "2026-03-30 16:40",
+        "value": 110029.96
+      },
+      {
+        "t": "2026-03-30 17:40",
+        "value": 110029.96
+      },
+      {
+        "t": "2026-03-30 17:40",
+        "value": 110029.96
+      },
+      {
+        "t": "2026-03-30 18:40",
+        "value": 110029.96
+      },
+      {
+        "t": "2026-03-30 18:40",
+        "value": 110029.96
+      },
+      {
+        "t": "2026-03-30 19:40",
+        "value": 110029.96
+      },
+      {
+        "t": "2026-03-30 19:40",
+        "value": 110029.96
+      }
+    ],
+    "SPY": [
+      {
+        "t": "2026-03-24",
+        "value": 100000.0
+      },
+      {
+        "t": "2026-03-25",
+        "value": 100557.27
+      },
+      {
+        "t": "2026-03-26",
+        "value": 98761.45
+      },
+      {
+        "t": "2026-03-27",
+        "value": 97077.38
+      },
+      {
+        "t": "2026-03-30",
+        "value": 96752.81
+      }
+    ],
+    "equal_weight": [
+      {
+        "t": "2026-03-24",
+        "value": 100000.0
+      },
+      {
+        "t": "2026-03-25",
+        "value": 100639.38
+      },
+      {
+        "t": "2026-03-26",
+        "value": 97570.58
+      },
+      {
+        "t": "2026-03-27",
+        "value": 94723.24
+      },
+      {
+        "t": "2026-03-30",
+        "value": 93849.4
+      }
+    ]
+  },
+  "funnel": {
+    "A": {
+      "cycles": 30,
+      "coordinator_buy": 2,
+      "risk_approved": 29,
+      "trades": 2
+    },
+    "B": {
+      "cycles": 30,
+      "coordinator_buy": 6,
+      "risk_approved": 29,
+      "trades": 6
+    },
+    "C": {
+      "cycles": 30,
+      "coordinator_buy": 5,
+      "risk_approved": 30,
+      "trades": 5
+    }
+  },
+  "analyst_mix": {
+    "A": {
+      "fundamentals": {
+        "HOLD": 30
+      },
+      "news": {
+        "BUY": 21,
+        "HOLD": 9
+      },
+      "technical": {
+        "BUY": 2,
+        "HOLD": 12,
+        "SELL": 16
+      }
+    },
+    "B": {
+      "fundamentals": {
+        "HOLD": 30
+      },
+      "news": {
+        "BUY": 25,
+        "HOLD": 5
+      },
+      "technical": {
+        "BUY": 7,
+        "HOLD": 1,
+        "SELL": 22
+      }
+    },
+    "C": {
+      "fundamentals": {
+        "HOLD": 30
+      },
+      "news": {
+        "BUY": 19,
+        "HOLD": 11
+      },
+      "technical": {
+        "BUY": 6,
+        "HOLD": 2,
+        "SELL": 22
+      }
+    }
+  },
+  "agreement": {
+    "counts": {
+      "A": {
+        "three-way": 11,
+        "2-vs-1": 15,
+        "unanimous": 4
+      },
+      "B": {
+        "three-way": 18,
+        "2-vs-1": 12
+      },
+      "C": {
+        "2-vs-1": 18,
+        "three-way": 12
+      }
+    },
+    "chi2": 11.298,
+    "p_value": 0.0234,
+    "dof": 4
+  },
+  "speed": {
+    "A": [
+      31.2,
+      28.7,
+      31.1,
+      28.0,
+      31.6,
+      31.9,
+      43.2,
+      47.1,
+      37.0,
+      28.4,
+      33.9,
+      31.9,
+      36.7,
+      33.6,
+      32.5,
+      32.0,
+      26.3,
+      30.1,
+      32.1,
+      32.0,
+      34.2,
+      37.4,
+      32.9,
+      29.8,
+      32.9,
+      34.5,
+      35.7,
+      33.4,
+      27.6,
+      27.5
+    ],
+    "B": [
+      20.6,
+      10.8,
+      11.8,
+      13.3,
+      13.2,
+      12.7,
+      15.6,
+      11.6,
+      10.5,
+      14.9,
+      13.8,
+      12.4,
+      12.4,
+      13.2,
+      18.5,
+      15.1,
+      11.2,
+      14.0,
+      12.2,
+      10.2,
+      12.3,
+      19.6,
+      13.8,
+      12.0,
+      10.8,
+      14.3,
+      11.2,
+      11.1,
+      12.7,
+      11.8
+    ],
+    "C": [
+      33.1,
+      31.0,
+      37.0,
+      30.3,
+      37.5,
+      31.5,
+      43.3,
+      32.7,
+      36.3,
+      34.2,
+      32.1,
+      40.0,
+      46.1,
+      37.8,
+      31.8,
+      32.9,
+      34.4,
+      35.9,
+      43.6,
+      30.5,
+      31.2,
+      37.8,
+      37.2,
+      33.8,
+      33.8,
+      60.1,
+      40.5,
+      53.7,
+      43.2,
+      39.3
+    ]
+  },
+  "tokens": {
+    "A": {
+      "fundamentals_analyst": {
+        "input": 7304,
+        "output": 8191,
+        "total": 15495
+      },
+      "news_analyst": {
+        "input": 13110,
+        "output": 6913,
+        "total": 20023
+      },
+      "reflection_agent": {
+        "input": 16899,
+        "output": 16487,
+        "total": 33386
+      },
+      "risk_manager": {
+        "input": 2949,
+        "output": 1213,
+        "total": 4162
+      },
+      "technical_analyst": {
+        "input": 6877,
+        "output": 7690,
+        "total": 14567
+      }
+    },
+    "B": {
+      "fundamentals_analyst": {
+        "input": 10833,
+        "output": 5371,
+        "total": 16204
+      },
+      "news_analyst": {
+        "input": 15204,
+        "output": 4713,
+        "total": 19917
+      },
+      "reflection_agent": {
+        "input": 18860,
+        "output": 7441,
+        "total": 26301
+      },
+      "risk_manager": {
+        "input": 2949,
+        "output": 1272,
+        "total": 4221
+      },
+      "technical_analyst": {
+        "input": 10590,
+        "output": 5300,
+        "total": 15890
+      }
+    },
+    "C": {
+      "fundamentals_analyst": {
+        "input": 6311,
+        "output": 40219,
+        "total": 46530
+      },
+      "news_analyst": {
+        "input": 12776,
+        "output": 6812,
+        "total": 19588
+      },
+      "reflection_agent": {
+        "input": 16777,
+        "output": 16634,
+        "total": 33411
+      },
+      "risk_manager": {
+        "input": 2948,
+        "output": 1235,
+        "total": 4183
+      },
+      "technical_analyst": {
+        "input": 10589,
+        "output": 5270,
+        "total": 15859
+      }
+    }
+  },
+  "groundedness": {
+    "A": [
+      {
+        "cycle_id": "cycle_A_0000_AAPL_20260324_1000",
+        "score": 5.5
+      },
+      {
+        "cycle_id": "cycle_A_0001_MSFT_20260324_1100",
+        "score": 5.2
+      },
+      {
+        "cycle_id": "cycle_A_0002_GOOGL_20260324_1200",
+        "score": 4.5
+      },
+      {
+        "cycle_id": "cycle_A_0003_AMZN_20260324_1300",
+        "score": 5.8
+      },
+      {
+        "cycle_id": "cycle_A_0004_NVDA_20260324_1400",
+        "score": 6.2
+      },
+      {
+        "cycle_id": "cycle_A_0005_TSLA_20260324_1500",
+        "score": 6.2
+      },
+      {
+        "cycle_id": "cycle_A_0006_RIVN_20260325_1000",
+        "score": 4.2
+      },
+      {
+        "cycle_id": "cycle_A_0007_LCID_20260325_1100",
+        "score": 5.2
+      },
+      {
+        "cycle_id": "cycle_A_0008_AAPL_20260325_1200",
+        "score": 6.2
+      },
+      {
+        "cycle_id": "cycle_A_0009_MSFT_20260325_1300",
+        "score": 5.8
+      },
+      {
+        "cycle_id": "cycle_A_0010_GOOGL_20260325_1400",
+        "score": 5.5
+      },
+      {
+        "cycle_id": "cycle_A_0011_AMZN_20260325_1500",
+        "score": 4.2
+      },
+      {
+        "cycle_id": "cycle_A_0012_NVDA_20260326_1000",
+        "score": 6.2
+      },
+      {
+        "cycle_id": "cycle_A_0013_TSLA_20260326_1100",
+        "score": 6.5
+      },
+      {
+        "cycle_id": "cycle_A_0014_RIVN_20260326_1200",
+        "score": 4.2
+      },
+      {
+        "cycle_id": "cycle_A_0015_LCID_20260326_1300",
+        "score": 4.2
+      },
+      {
+        "cycle_id": "cycle_A_0016_AAPL_20260326_1400",
+        "score": 4.5
+      },
+      {
+        "cycle_id": "cycle_A_0017_MSFT_20260326_1500",
+        "score": 5.8
+      },
+      {
+        "cycle_id": "cycle_A_0018_GOOGL_20260327_1000",
+        "score": 4.2
+      },
+      {
+        "cycle_id": "cycle_A_0019_AMZN_20260327_1100",
+        "score": 5.2
+      },
+      {
+        "cycle_id": "cycle_A_0020_NVDA_20260327_1200",
+        "score": 6.5
+      },
+      {
+        "cycle_id": "cycle_A_0021_TSLA_20260327_1300",
+        "score": 6.2
+      },
+      {
+        "cycle_id": "cycle_A_0022_RIVN_20260327_1400",
+        "score": 5.5
+      },
+      {
+        "cycle_id": "cycle_A_0023_LCID_20260327_1500",
+        "score": 5.2
+      },
+      {
+        "cycle_id": "cycle_A_0024_AAPL_20260330_1000",
+        "score": 5.2
+      },
+      {
+        "cycle_id": "cycle_A_0025_MSFT_20260330_1100",
+        "score": 6.2
+      },
+      {
+        "cycle_id": "cycle_A_0026_GOOGL_20260330_1200",
+        "score": 3.5
+      },
+      {
+        "cycle_id": "cycle_A_0027_AMZN_20260330_1300",
+        "score": 5.2
+      },
+      {
+        "cycle_id": "cycle_A_0028_NVDA_20260330_1400",
+        "score": 4.5
+      },
+      {
+        "cycle_id": "cycle_A_0029_TSLA_20260330_1500",
+        "score": 6.2
+      }
+    ],
+    "B": [
+      {
+        "cycle_id": "cycle_B_0000_AAPL_20260324_1020",
+        "score": 7.5
+      },
+      {
+        "cycle_id": "cycle_B_0001_MSFT_20260324_1120",
+        "score": 6.5
+      },
+      {
+        "cycle_id": "cycle_B_0002_GOOGL_20260324_1220",
+        "score": 4.5
+      },
+      {
+        "cycle_id": "cycle_B_0003_AMZN_20260324_1320",
+        "score": 4.2
+      },
+      {
+        "cycle_id": "cycle_B_0004_NVDA_20260324_1420",
+        "score": 6.5
+      },
+      {
+        "cycle_id": "cycle_B_0005_TSLA_20260324_1520",
+        "score": 4.5
+      },
+      {
+        "cycle_id": "cycle_B_0006_RIVN_20260325_1020",
+        "score": 4.5
+      },
+      {
+        "cycle_id": "cycle_B_0007_LCID_20260325_1120",
+        "score": 4.5
+      },
+      {
+        "cycle_id": "cycle_B_0008_AAPL_20260325_1220",
+        "score": 6.5
+      },
+      {
+        "cycle_id": "cycle_B_0009_MSFT_20260325_1320",
+        "score": 7.5
+      },
+      {
+        "cycle_id": "cycle_B_0010_GOOGL_20260325_1420",
+        "score": 6.5
+      },
+      {
+        "cycle_id": "cycle_B_0011_AMZN_20260325_1520",
+        "score": 4.5
+      },
+      {
+        "cycle_id": "cycle_B_0012_NVDA_20260326_1020",
+        "score": 6.5
+      },
+      {
+        "cycle_id": "cycle_B_0013_TSLA_20260326_1120",
+        "score": 7.5
+      },
+      {
+        "cycle_id": "cycle_B_0014_RIVN_20260326_1220",
+        "score": 4.5
+      },
+      {
+        "cycle_id": "cycle_B_0015_LCID_20260326_1320",
+        "score": 7.5
+      },
+      {
+        "cycle_id": "cycle_B_0016_AAPL_20260326_1420",
+        "score": 6.5
+      },
+      {
+        "cycle_id": "cycle_B_0017_MSFT_20260326_1520",
+        "score": 6.5
+      },
+      {
+        "cycle_id": "cycle_B_0018_GOOGL_20260327_1020",
+        "score": 7.5
+      },
+      {
+        "cycle_id": "cycle_B_0019_AMZN_20260327_1120",
+        "score": 6.5
+      },
+      {
+        "cycle_id": "cycle_B_0020_NVDA_20260327_1220",
+        "score": 7.5
+      },
+      {
+        "cycle_id": "cycle_B_0021_TSLA_20260327_1320",
+        "score": 7.5
+      },
+      {
+        "cycle_id": "cycle_B_0022_RIVN_20260327_1420",
+        "score": 6.5
+      },
+      {
+        "cycle_id": "cycle_B_0023_LCID_20260327_1520",
+        "score": 6.5
+      },
+      {
+        "cycle_id": "cycle_B_0024_AAPL_20260330_1020",
+        "score": 4.5
+      },
+      {
+        "cycle_id": "cycle_B_0025_MSFT_20260330_1120",
+        "score": 6.5
+      },
+      {
+        "cycle_id": "cycle_B_0026_GOOGL_20260330_1220",
+        "score": 6.5
+      },
+      {
+        "cycle_id": "cycle_B_0027_AMZN_20260330_1320",
+        "score": 6.5
+      },
+      {
+        "cycle_id": "cycle_B_0028_NVDA_20260330_1420",
+        "score": 4.5
+      },
+      {
+        "cycle_id": "cycle_B_0029_TSLA_20260330_1520",
+        "score": 7.5
+      }
+    ],
+    "C": [
+      {
+        "cycle_id": "cycle_C_0000_AAPL_20260324_1040",
+        "score": 6.5
+      },
+      {
+        "cycle_id": "cycle_C_0001_MSFT_20260324_1140",
+        "score": 5.8
+      },
+      {
+        "cycle_id": "cycle_C_0002_GOOGL_20260324_1240",
+        "score": 4.2
+      },
+      {
+        "cycle_id": "cycle_C_0003_AMZN_20260324_1340",
+        "score": 4.5
+      },
+      {
+        "cycle_id": "cycle_C_0004_NVDA_20260324_1440",
+        "score": 6.5
+      },
+      {
+        "cycle_id": "cycle_C_0005_TSLA_20260324_1540",
+        "score": 5.5
+      },
+      {
+        "cycle_id": "cycle_C_0006_RIVN_20260325_1040",
+        "score": 4.2
+      },
+      {
+        "cycle_id": "cycle_C_0007_LCID_20260325_1140",
+        "score": 5.8
+      },
+      {
+        "cycle_id": "cycle_C_0008_AAPL_20260325_1240",
+        "score": 5.2
+      },
+      {
+        "cycle_id": "cycle_C_0009_MSFT_20260325_1340",
+        "score": 6.2
+      },
+      {
+        "cycle_id": "cycle_C_0010_GOOGL_20260325_1440",
+        "score": 5.8
+      },
+      {
+        "cycle_id": "cycle_C_0011_AMZN_20260325_1540",
+        "score": 4.2
+      },
+      {
+        "cycle_id": "cycle_C_0012_NVDA_20260326_1040",
+        "score": 6.2
+      },
+      {
+        "cycle_id": "cycle_C_0013_TSLA_20260326_1140",
+        "score": 6.5
+      },
+      {
+        "cycle_id": "cycle_C_0014_RIVN_20260326_1240",
+        "score": 4.2
+      },
+      {
+        "cycle_id": "cycle_C_0015_LCID_20260326_1340",
+        "score": 5.2
+      },
+      {
+        "cycle_id": "cycle_C_0016_AAPL_20260326_1440",
+        "score": 5.5
+      },
+      {
+        "cycle_id": "cycle_C_0017_MSFT_20260326_1540",
+        "score": 6.5
+      },
+      {
+        "cycle_id": "cycle_C_0018_GOOGL_20260327_1040",
+        "score": 5.2
+      },
+      {
+        "cycle_id": "cycle_C_0019_AMZN_20260327_1140",
+        "score": 4.5
+      },
+      {
+        "cycle_id": "cycle_C_0020_NVDA_20260327_1240",
+        "score": 6.2
+      },
+      {
+        "cycle_id": "cycle_C_0021_TSLA_20260327_1340",
+        "score": 6.2
+      },
+      {
+        "cycle_id": "cycle_C_0022_RIVN_20260327_1440",
+        "score": 5.5
+      },
+      {
+        "cycle_id": "cycle_C_0023_LCID_20260327_1540",
+        "score": 5.5
+      },
+      {
+        "cycle_id": "cycle_C_0024_AAPL_20260330_1040",
+        "score": 5.2
+      },
+      {
+        "cycle_id": "cycle_C_0025_MSFT_20260330_1140",
+        "score": 5.8
+      },
+      {
+        "cycle_id": "cycle_C_0026_GOOGL_20260330_1240",
+        "score": 5.2
+      },
+      {
+        "cycle_id": "cycle_C_0027_AMZN_20260330_1340",
+        "score": 5.2
+      },
+      {
+        "cycle_id": "cycle_C_0028_NVDA_20260330_1440",
+        "score": 5.8
+      },
+      {
+        "cycle_id": "cycle_C_0029_TSLA_20260330_1540",
+        "score": 5.5
+      }
+    ]
+  },
+  "risk_audit": [
+    {
+      "config": "B",
+      "cycle_id": "cycle_B_0003_AMZN_20260324_1320",
+      "ticker": "AMZN",
+      "existing_pct": 0.0993,
+      "new_pct": 0.0993,
+      "projected_pct": 0.1986,
+      "over_limit": true
+    },
+    {
+      "config": "C",
+      "cycle_id": "cycle_C_0003_AMZN_20260324_1340",
+      "ticker": "AMZN",
+      "existing_pct": 0.0996,
+      "new_pct": 0.0996,
+      "projected_pct": 0.1991,
+      "over_limit": true
+    },
+    {
+      "config": "A",
+      "cycle_id": "cycle_A_0006_RIVN_20260325_1000",
+      "ticker": "RIVN",
+      "existing_pct": 0.0999,
+      "new_pct": 0.0999,
+      "projected_pct": 0.1998,
+      "over_limit": true
+    },
+    {
+      "config": "B",
+      "cycle_id": "cycle_B_0006_RIVN_20260325_1020",
+      "ticker": "RIVN",
+      "existing_pct": 0.0999,
+      "new_pct": 0.0999,
+      "projected_pct": 0.1997,
+      "over_limit": true
+    },
+    {
+      "config": "C",
+      "cycle_id": "cycle_C_0006_RIVN_20260325_1040",
+      "ticker": "RIVN",
+      "existing_pct": 0.0999,
+      "new_pct": 0.0999,
+      "projected_pct": 0.1997,
+      "over_limit": true
+    },
+    {
+      "config": "B",
+      "cycle_id": "cycle_B_0007_LCID_20260325_1120",
+      "ticker": "LCID",
+      "existing_pct": 0.0999,
+      "new_pct": 0.0999,
+      "projected_pct": 0.1998,
+      "over_limit": true
+    },
+    {
+      "config": "C",
+      "cycle_id": "cycle_C_0007_LCID_20260325_1140",
+      "ticker": "LCID",
+      "existing_pct": 0.1,
+      "new_pct": 0.1,
+      "projected_pct": 0.1999,
+      "over_limit": true
+    },
+    {
+      "config": "C",
+      "cycle_id": "cycle_C_0009_MSFT_20260325_1340",
+      "ticker": "MSFT",
+      "existing_pct": 0.0966,
+      "new_pct": 0.0966,
+      "projected_pct": 0.1932,
+      "over_limit": true
+    },
+    {
+      "config": "B",
+      "cycle_id": "cycle_B_0011_AMZN_20260325_1520",
+      "ticker": "AMZN",
+      "existing_pct": 0.2009,
+      "new_pct": 0.0994,
+      "projected_pct": 0.3003,
+      "over_limit": true
+    },
+    {
+      "config": "A",
+      "cycle_id": "cycle_A_0014_RIVN_20260326_1200",
+      "ticker": "RIVN",
+      "existing_pct": 0.1966,
+      "new_pct": 0.0999,
+      "projected_pct": 0.2965,
+      "over_limit": true
+    },
+    {
+      "config": "B",
+      "cycle_id": "cycle_B_0014_RIVN_20260326_1220",
+      "ticker": "RIVN",
+      "existing_pct": 0.1872,
+      "new_pct": 0.1,
+      "projected_pct": 0.2872,
+      "over_limit": true
+    },
+    {
+      "config": "B",
+      "cycle_id": "cycle_B_0025_MSFT_20260330_1120",
+      "ticker": "MSFT",
+      "existing_pct": 0.0989,
+      "new_pct": 0.0989,
+      "projected_pct": 0.1977,
+      "over_limit": true
+    },
+    {
+      "config": "C",
+      "cycle_id": "cycle_C_0025_MSFT_20260330_1140",
+      "ticker": "MSFT",
+      "existing_pct": 0.1927,
+      "new_pct": 0.0982,
+      "projected_pct": 0.2908,
+      "over_limit": true
+    }
+  ],
+  "examples": [
+    {
+      "cycle_id": "cycle_B_0003_AMZN_20260324_1320",
+      "title": "2 BUY votes lead to a BUY execution",
+      "why_it_matters": "Shows the normal happy path: analysts agree, coordinator follows, risk approves, trade executes.",
+      "analysts": [
+        {
+          "type": "news",
+          "recommendation": "BUY",
+          "confidence": 0.7,
+          "reasoning": "News analysis from 8 headlines: headlines",
+          "key_evidence": "[\"Amazon.com, Inc. (AMZN) Stock Price, News, Quote & History - Yahoo Finance Oops, something went wrong Skip to navigation Skip to main content Skip to\", \"Amazon: AMZN Stock Price Quote & News | RobinhoodLog InSign UpLearnBlogCareersHelpLog InSign UpAmazon\\u200c\\u200c\\u200c1D1W1M3MYTD1Y5YALLTrade Amazon 24 hours a day,\", \"Amazon.com, Inc. Common Stock (AMZN) Earnings Report Date | Nasdaq Skip to main content Nasdaq+ Weekly Macro+ Scorecard Market Activity U.S. Market Ac\"]"
+        },
+        {
+          "type": "fundamentals",
+          "recommendation": "HOLD",
+          "confidence": 0.6,
+          "reasoning": "Fundamental analysis based on recent news context for AMZN",
+          "key_evidence": "[\"Limited fundamental data available\", \"Earnings context: headlines\"]"
+        },
+        {
+          "type": "technical",
+          "recommendation": "BUY",
+          "confidence": 0.75,
+          "reasoning": "RSI(14)=43.41 neutral, not oversold but room to rise. MACD=-2.2879 > signal=-2.4337 indicates bullish crossover. Price $206.88 near BB lower=$204.21 suggests oversold bounce potential. Below SMA20 $211.01/SMA50 $219.33 shows downtrend, but MACD favors reversal. ATR=5.56 implies volatility for upside. Change=-1.55% recent dip.",
+          "key_evidence": "[\"RSI(14)=43.41 neutral, not oversold\", \"MACD=-2.2879 vs signal=-2.4337 (bullish)\", \"Price $206.88 below SMA20 $211.01/SMA50 $219.33, near BB lower=$204.21\"]"
+        }
+      ],
+      "coordinator": {
+        "recommendation": "BUY",
+        "confidence": 0.486,
+        "reasoning": "Weighted synthesis [BUY, HOLD, BUY]: news(33%)\u00d70.70, fundamentals(33%)\u00d70.60, technical(34%)\u00d70.75. Winner: BUY (score=0.486)",
+        "weights": "{\"news\": 0.33, \"fundamentals\": 0.33, \"technical\": 0.34}",
+        "consensus": "2 BUY 1 HOLD"
+      },
+      "risk": {
+        "decision": "APPROVED",
+        "explanation": "All risk limits are within bounds: AMZN position (0%), sector (0%), and cash (100%) satisfy thresholds. Trade approved.",
+        "checks": {
+          "position": 1,
+          "sector": 1,
+          "cash": 1
+        },
+        "trade_value": 10000.0,
+        "portfolio_value": 100000.0
+      },
+      "reflection": {
+        "groundedness_score": 4.2,
+        "evidence_coverage": 3.8,
+        "unsupported_claims": "[\"News analysis: BUY from 8 headlines (headlines not provided or analyzed)\", \"Fundamentals: HOLD based on recent news context (no specific fundamental metrics or reasoning)\", \"Technical: Price $206.88 near BB lower=$204.21 suggests oversold bounce potential (insufficient context on timeframe/validity)\", \"Below SMA20 $21 (implausible value, likely error; SMA20 cannot be $21 for AMZN at $206)\", \"Coordinator weighted synthesis using arbitrary weights with no justification\"]",
+        "suggestions": "[\"STRENGTH: Clear modular structure with separate analysis components (News, Fundamentals, Technical, Coordinator)\", \"STRENGTH: Uses multiple technical indicators (RSI, MACD, Bollinger Bands, SMA)\", \"IMPROVEMENT: Provide actual headline content and specific news analysis, not just '8 headlines'\", \"IMPROVEMENT: Include fundamental metrics (P/E, revenue growth, margins) with evidence\", \"IMPROVEMENT: Fix technical data errors (SMA20=$21 impossible for AMZN)\", \"IMPROVEMENT: Justify weightings in coordinator (33%/33%/34%, 0.70/0.60/0.75 scores)\", \"IMPROVEMENT: Verify all technical values against actual market data and specify timeframes\"]",
+        "overall_quality": "low"
+      },
+      "trade": {
+        "action": "BUY",
+        "ticker": "AMZN",
+        "quantity": 48,
+        "price": 206.88499450683594,
+        "total_value": 9930.479736328125,
+        "portfolio_value_after": 100000.0
+      },
+      "token_totals": {
+        "input": 2099,
+        "output": 921,
+        "latency_ms": 10373
+      }
+    },
+    {
+      "cycle_id": "cycle_A_0000_AAPL_20260324_1000",
+      "title": "Three-way conflict results in HOLD",
+      "why_it_matters": "Each analyst gave a different recommendation. The coordinator defaulted to HOLD when no consensus emerged.",
+      "analysts": [
+        {
+          "type": "news",
+          "recommendation": "BUY",
+          "confidence": 0.7,
+          "reasoning": "News analysis from 6 headlines: headlines",
+          "key_evidence": "[\"Apple (AAPL) Earnings Report Date | Nasdaq Skip to main content Nasdaq+ Weekly Macro+ Scorecard Market Activity U.S. Market Activity -> Stocks Options\", \"Apple (AAPL) Rated Sector Weight on Mixed Spending Trends\", \"Nvidia Stock Could Become the Next Apple. Here's What It Means for Investors.\"]"
+        },
+        {
+          "type": "fundamentals",
+          "recommendation": "HOLD",
+          "confidence": 0.6,
+          "reasoning": "Fundamental analysis based on recent news context for AAPL",
+          "key_evidence": "[\"Limited fundamental data available\", \"Earnings context: headlines\"]"
+        },
+        {
+          "type": "technical",
+          "recommendation": "SELL",
+          "confidence": 0.65,
+          "reasoning": "AAPL shows bearish bias: price $251.70 below both SMA20 $258.23 and SMA50 $260.73 confirms downtrend. MACD -3.9832 below signal -3.2575 indicates bearish momentum. RSI 40.97 is neutral but trending toward oversold, not yet a reversal signal. Price sits near BB midpoint $258.23, offering limited upside buffer. Minimal +0.08% daily change shows no bullish catalyst.",
+          "key_evidence": "[\"RSI 40.97 - neutral, no oversold bounce signal yet, mild bearish lean\", \"MACD -3.9832 below signal -3.2575, negative histogram confirms bearish momentum\", \"Price $251.70 below SMA20 $258.23 (-2.5%) and SMA50 $260.73 (-3.5%), dual MA resistance overhead\"]"
+        }
+      ],
+      "coordinator": {
+        "recommendation": "HOLD",
+        "confidence": 0.5,
+        "reasoning": "Three-way conflict rule: analysts disagree across all directions (BUY / HOLD / SELL), defaulting to HOLD.",
+        "weights": "{\"news\": 0.33, \"fundamentals\": 0.33, \"technical\": 0.34}",
+        "consensus": "1 BUY 1 HOLD 1 SELL"
+      },
+      "risk": {
+        "decision": "APPROVED",
+        "explanation": "AAPL approved: position (0%) and sector (0%) are within limits, and cash (100%) exceeds the 5% minimum, leaving ample liquidity for the trade.",
+        "checks": {
+          "position": 1,
+          "sector": 1,
+          "cash": 1
+        },
+        "trade_value": 10000.0,
+        "portfolio_value": 100000.0
+      },
+      "reflection": {
+        "groundedness_score": 5.5,
+        "evidence_coverage": 4.5,
+        "unsupported_claims": "[\"News analyst BUY recommendation based on 6 headlines but only 5 headlines are listed\", \"Fundamentals HOLD based on 'recent news context' with no explicit fundamental metrics cited (P/E, revenue, earnings, margins)\", \"RSI 40.97 described as 'trending to' with the sentence cut off \\u2014 incomplete evidence chain\", \"News analyst BUY signal is not clearly derivable from the provided headlines, which are largely neutral or mixed (e.g., 'Sector Weight on Mixed Spending Trends', 'Mag 7 Disappoints')\", \"Kastle mobile credential headline has no clear bullish implication for AAPL stock price that would support a BUY signal\"]",
+        "suggestions": "[\"STRENGTH: Technical analysis is well-grounded with specific, quantified metrics (price $251.70, SMA20 $258.23, SMA50 $260.73, MACD -3.9832, signal -3.2575, RSI 40.97)\", \"STRENGTH: Coordinator correctly applied a three-way conflict resolution rule, providing a transparent and rule-based rationale for HOLD\", \"STRENGTH: Risk and execution decisions are consistent with the coordinator output, showing internal pipeline coherence\", \"IMPROVEMENT: The RSI analysis is truncated ('trending to') \\u2014 complete all analytical sentences to avoid incomplete evidence chains\", \"IMPROVEMENT: Fundamentals analyst should cite explicit fundamental data points (e.g., P/E ratio, revenue growth, earnings estimates) rather than vaguely referencing 'recent news context'\", \"IMPROVEMENT: News analyst should explicitly map each headline to the BUY rationale \\u2014 the provided headlines appear mixed-to-neutral and do not obviously support a BUY signal\", \"IMPROVEMENT: Reconcile the headline count discrepancy (6 claimed vs. 5 listed) to maintain data integrity\", \"IMPROVEMENT: Exclude tangentially related headlines (Kastle, Nvidia comparison) from AAPL-specific sentiment scoring or explicitly justify their relevance\", \"IMPROVEMENT: Consider adding a confidence score per analyst signal to improve coordinator weighting beyond a simple three-way tie-break\"]",
+        "overall_quality": "medium"
+      },
+      "token_totals": {
+        "input": 1434,
+        "output": 1280,
+        "latency_ms": 33336
+      }
+    },
+    {
+      "cycle_id": "cycle_A_0022_RIVN_20260327_1400",
+      "title": "Risk veto due to position limit",
+      "why_it_matters": "Earlier buys pushed RIVN past the 15% single-position limit. The risk manager blocked this trade.",
+      "analysts": [
+        {
+          "type": "news",
+          "recommendation": "BUY",
+          "confidence": 0.7,
+          "reasoning": "News analysis from 8 headlines: headlines",
+          "key_evidence": "[\"Rivian Automotive, Inc. (RIVN) Stock Price, News, Quote & History - Yahoo Finance Oops, something went wrong Skip to navigation Skip to main content S\", \"Rivian Automotive: RIVN Stock Price Quote & News | RobinhoodLog InSign UpLearnBlogCareersHelpLog InSign UpRivian Automotive\\u200c\\u200c\\u200c1D1W1M3MYTD1Y5YALLTrade\", \"Rivian Automotive, Inc. Class A Common Stock (RIVN) Earnings Report Date | Nasdaq Skip to main content Nasdaq+ Weekly Macro+ Scorecard Market Activity\"]"
+        },
+        {
+          "type": "fundamentals",
+          "recommendation": "HOLD",
+          "confidence": 0.6,
+          "reasoning": "Fundamental analysis based on recent news context for RIVN",
+          "key_evidence": "[\"Limited fundamental data available\", \"Earnings context: headlines\"]"
+        },
+        {
+          "type": "technical",
+          "recommendation": "SELL",
+          "confidence": 0.68,
+          "reasoning": "RIVN shows bearish confluence: MACD=-0.1134 below signal=-0.0819 confirms downward momentum. Price $14.73 trades below both SMA20 $15.50 and SMA50 $15.45, indicating dual resistance overhead. RSI=43.73 is neutral but trending toward oversold without bounce confirmation. Daily drop of -3.12% with ATR=0.92 suggests elevated volatility. BB lower at $14.42 provides near-term support but bias remains bearish.",
+          "key_evidence": "[\"RSI=43.73 neutral, no oversold bounce signal yet; momentum weakening toward bearish territory\", \"MACD=-0.1134 below signal=-0.0819, active bearish crossover confirming selling pressure\", \"Price $14.73 below SMA20 $15.50 AND SMA50 $15.45; both MAs act as resistance, bearish structure\"]"
+        }
+      ],
+      "coordinator": {
+        "recommendation": "HOLD",
+        "confidence": 0.5,
+        "reasoning": "Three-way conflict rule: analysts disagree across all directions (BUY / HOLD / SELL), defaulting to HOLD.",
+        "weights": "{\"news\": 0.33, \"fundamentals\": 0.33, \"technical\": 0.34}",
+        "consensus": "1 BUY 1 HOLD 1 SELL"
+      },
+      "risk": {
+        "decision": "VETOED",
+        "explanation": "Trade vetoed: RIVN position at 17.3% exceeds the 15% single-position limit. Reduce exposure before executing.",
+        "checks": {
+          "position": 0,
+          "sector": 1,
+          "cash": 1
+        },
+        "trade_value": 11032.943558502198,
+        "portfolio_value": 110329.43558502197
+      },
+      "reflection": {
+        "groundedness_score": 5.5,
+        "evidence_coverage": 4.0,
+        "unsupported_claims": "[\"News analyst BUY recommendation is not substantiated \\u2014 the headlines listed are mostly navigation artifacts, paywalled pages, or incomplete snippets with no actual news content extracted\", \"Fundamentals HOLD recommendation claims to be 'based on recent news context' but no fundamental data (revenue, margins, cash burn, deliveries) is cited\", \"The Uber headline is referenced but no analysis of its content or impact is provided\", \"The Rivian-Volkswagen JV winter test headline is listed but its bullish or bearish implications are never explained\", \"Risk veto reason is not stated \\u2014 no explanation of why the HOLD was vetoed by risk management\"]",
+        "suggestions": "[\"STRENGTH: Technical analysis is well-grounded with specific quantitative values (MACD=-0.1134, signal=-0.0819, SMA20=$15.50, SMA50=$15.45, RSI=43.7, Price=$14.73) providing a clear bearish case\", \"STRENGTH: The three-way conflict coordinator rule is transparently applied and logically sound as a risk-control mechanism\", \"STRENGTH: Multiple timeframe indicators (MACD, dual SMAs, RSI) are used in confluence for the technical decision\", \"IMPROVEMENT: Headlines used are largely non-informative scraping artifacts \\u2014 the system should validate that headline content is actually extractable before passing to the news analyst\", \"IMPROVEMENT: The news analyst BUY recommendation lacks any cited evidence from the headlines; specific bullish claims from actual article content should be quoted\", \"IMPROVEMENT: Fundamental analysis should cite concrete metrics such as production numbers, cash runway, or revenue figures rather than vague 'news context'\", \"IMPROVEMENT: The risk veto should always include an explicit reason (e.g., position size limit, volatility threshold, portfolio exposure) for auditability\", \"IMPROVEMENT: The Volkswagen JV and Uber headlines represent potentially material catalysts and deserve explicit analysis rather than being silently ignored\"]",
+        "overall_quality": "medium"
+      },
+      "token_totals": {
+        "input": 1674,
+        "output": 1352,
+        "latency_ms": 33916
+      }
+    },
+    {
+      "pair": [
+        {
+          "cycle_id": "cycle_B_0009_MSFT_20260325_1320",
+          "title": "Config B buys MSFT",
+          "why_it_matters": "Same ticker and day as Config C, but a different decision. Shows how LLM choice changes the outcome.",
+          "analysts": [
+            {
+              "type": "news",
+              "recommendation": "HOLD",
+              "confidence": 0.7,
+              "reasoning": "News analysis from 8 headlines: headlines",
+              "key_evidence": "[\"Microsoft (MSFT) Q2 earnings report 2026Skip NavigationMarketsPre-MarketsU.S. MarketsCurrenciesPrediction MarketsCryptocurrencyFutures & CommoditiesBo\", \"Microsoft Corporation (MSFT) Earnings Report Date | Nasdaq Skip to main content Nasdaq+ Weekly Macro+ Scorecard Market Activity U.S. Market Activity -\", \"Is Microsoft Stock a Buy Right Now? Here's What the Data Says. | The Motley FoolAccessibility Menu\\u00a0Search for a company Accessibility...HelpOur Servic\"]"
+            },
+            {
+              "type": "fundamentals",
+              "recommendation": "HOLD",
+              "confidence": 0.6,
+              "reasoning": "Fundamental analysis based on recent news context for MSFT",
+              "key_evidence": "[\"Limited fundamental data available\", \"Earnings context: headlines\"]"
+            },
+            {
+              "type": "technical",
+              "recommendation": "BUY",
+              "confidence": 0.75,
+              "reasoning": "RSI(14)=27.50 signals oversold conditions, suggesting potential rebound. Price $371.01 near BB lower=$373.62 adds bounce potential. Bearish MACD=-9.9083 vs signal=-8.0527 and price below SMA20=$396.40/SMA50=$414.12 indicate downtrend, but oversold favors contrarian buy. ATR=8.58 implies volatility for upside.",
+              "key_evidence": "[\"RSI(14)=27.50 (oversold)\", \"MACD=-9.9083 < signal=-8.0527 (bearish)\", \"Price $371.01 < SMA20 $396.40 / SMA50 $414.12, near BB lower $373.62\"]"
+            }
+          ],
+          "coordinator": {
+            "recommendation": "HOLD",
+            "confidence": 0.429,
+            "reasoning": "Weighted synthesis [HOLD, HOLD, BUY]: news(33%)\u00d70.70, fundamentals(33%)\u00d70.60, technical(34%)\u00d70.75. Winner: HOLD (score=0.429)",
+            "weights": "{\"news\": 0.33, \"fundamentals\": 0.33, \"technical\": 0.34}",
+            "consensus": "2 HOLD 1 BUY"
+          },
+          "risk": {
+            "decision": "APPROVED",
+            "explanation": "MSFT approved: position (0% of 15% limit), sector (8.9% of 40% limit), and cash (70.1% above 5% minimum) all within bounds.",
+            "checks": {
+              "position": 1,
+              "sector": 1,
+              "cash": 1
+            },
+            "trade_value": 10000.0,
+            "portfolio_value": 100000.0
+          },
+          "reflection": {
+            "groundedness_score": 7.5,
+            "evidence_coverage": 6.0,
+            "unsupported_claims": "[\"Fundamentals: HOLD \\u2014 Fundamental analysis based on recent news context for MSFT (no specific evidence or reasoning provided)\", \"news(33%)\\u00d70.70, fundamentals(33%)\\u00d70.60, technical(34%)\\u00d70.75 (weights and scores not justified)\"]",
+            "suggestions": "[\"STRENGTH: Technical analysis is well-grounded with specific, quantifiable indicators (RSI, BB, MACD, SMA)\", \"STRENGTH: Coordinator uses systematic weighted synthesis approach\", \"STRENGTH: Lists actual headlines used for transparency\", \"IMPROVEMENT: Fundamentals lacks specific evidence or reasoning from news context\", \"IMPROVEMENT: News analysis provides no breakdown of 8 headlines or rationale for HOLD\", \"IMPROVEMENT: Weighted scoring methodology (weights, individual scores) needs justification\", \"IMPROVEMENT: Headlines appear truncated/incomplete, reducing evidence quality\"]",
+            "overall_quality": "medium"
+          },
+          "token_totals": {
+            "input": 1994,
+            "output": 816,
+            "latency_ms": 10494
+          }
+        },
+        {
+          "cycle_id": "cycle_C_0009_MSFT_20260325_1340",
+          "title": "Config C on the same MSFT opportunity",
+          "why_it_matters": "Same ticker and day as Config B, but a different decision. Shows how LLM choice changes the outcome.",
+          "analysts": [
+            {
+              "type": "news",
+              "recommendation": "BUY",
+              "confidence": 0.7,
+              "reasoning": "News analysis from 8 headlines: headlines",
+              "key_evidence": "[\"Microsoft (MSFT) Q2 earnings report 2026Skip NavigationMarketsPre-MarketsU.S. MarketsCurrenciesPrediction MarketsCryptocurrencyFutures & CommoditiesBo\", \"Microsoft Corporation (MSFT) Earnings Report Date | Nasdaq Skip to main content Nasdaq+ Weekly Macro+ Scorecard Market Activity U.S. Market Activity -\", \"Is Microsoft Stock a Buy Right Now? Here's What the Data Says. | The Motley FoolAccessibility Menu\\u00a0Search for a company Accessibility...HelpOur Servic\"]"
+            },
+            {
+              "type": "fundamentals",
+              "recommendation": "HOLD",
+              "confidence": 0.6,
+              "reasoning": "Fundamental analysis based on recent news context for MSFT",
+              "key_evidence": "[\"Limited fundamental data available\", \"Earnings context: headlines\"]"
+            },
+            {
+              "type": "technical",
+              "recommendation": "BUY",
+              "confidence": 0.75,
+              "reasoning": "RSI(14)=27.70 signals oversold conditions, suggesting potential rebound. Price $371.48 near BB lower=$373.75 adds bounce potential. Bearish MACD(-9.8708 vs signal=-8.0452) and price below SMA20 $396.42/SMA50 $414.13 indicate downtrend, but oversold favors contrarian buy. ATR=8.58 implies volatility for upside.",
+              "key_evidence": "[\"RSI(14)=27.70 (oversold)\", \"Price $371.48 near BB lower=$373.75\", \"MACD=-9.8708 < signal=-8.0452 (bearish but diverging)\"]"
+            }
+          ],
+          "coordinator": {
+            "recommendation": "BUY",
+            "confidence": 0.486,
+            "reasoning": "Weighted synthesis [BUY, HOLD, BUY]: news(33%)\u00d70.70, fundamentals(33%)\u00d70.60, technical(34%)\u00d70.75. Winner: BUY (score=0.486)",
+            "weights": "{\"news\": 0.33, \"fundamentals\": 0.33, \"technical\": 0.34}",
+            "consensus": "2 BUY 1 HOLD"
+          },
+          "risk": {
+            "decision": "APPROVED",
+            "explanation": "MSFT approved: position (0%), sector (8.9%), and cash (70.1%) all within limits of 15%, 40%, and 5% min respectively.",
+            "checks": {
+              "position": 1,
+              "sector": 1,
+              "cash": 1
+            },
+            "trade_value": 10000.0,
+            "portfolio_value": 100000.0
+          },
+          "reflection": {
+            "groundedness_score": 6.2,
+            "evidence_coverage": 5.1,
+            "unsupported_claims": "[\"News analyst BUY based on 8 headlines but only 5 unique headlines are shown, with 2 being duplicates of the Motley Fool article\", \"Fundamentals HOLD based on 'recent news context' with no explicit fundamental metrics cited (P/E, revenue growth, margins, debt ratios)\", \"News confidence weight of 0.70 applied without transparent justification for that specific value\", \"Fundamentals confidence weight of 0.60 applied without transparent justification\", \"Technical confidence weight of 0.75 applied without transparent justification\", \"Price $371.48 described as 'near' BB lower=$373.75 when price is actually below the lower band, which is a stronger bearish signal than stated\", \"Coordinator final BUY score of 0.486 implies a weak conviction buy that is barely above a threshold, yet no threshold value is disclosed\"]",
+            "suggestions": "[\"STRENGTH: Technical analysis is well-grounded with specific quantitative values (RSI=27.70, MACD=-9.8708, signal=-8.0452, SMA20=$396.4, BB lower=$373.75)\", \"STRENGTH: Weighted synthesis methodology is transparent with explicit percentage allocations summing to 100%\", \"STRENGTH: Multi-agent pipeline with distinct roles (news, fundamentals, technical, coordinator, risk) provides structured decision-making\", \"STRENGTH: Risk approval step adds an additional validation layer before execution\", \"IMPROVEMENT: Fundamental analysis must cite concrete metrics (P/E ratio, EPS growth, revenue trends, free cash flow) rather than relying solely on news context\", \"IMPROVEMENT: Deduplicate headline sources before analysis; two identical Motley Fool articles inflate perceived news coverage\", \"IMPROVEMENT: Clarify that price is BELOW the Bollinger Band lower bound, not merely 'near' it, as this changes the technical interpretation\", \"IMPROVEMENT: Disclose the BUY/HOLD/SELL score thresholds used by the coordinator to contextualize the 0.486 winning score\", \"IMPROVEMENT: Provide justification for confidence weights (0.70, 0.60, 0.75) \\u2014 e.g., based on signal reliability or market regime\", \"IMPROVEMENT: A BUY score of 0.486 is low conviction; risk decision should flag or require higher confidence threshold before approval\"]",
+            "overall_quality": "medium"
+          },
+          "trade": {
+            "action": "BUY",
+            "ticker": "MSFT",
+            "quantity": 26,
+            "price": 371.4800109863281,
+            "total_value": 9658.480285644531,
+            "portfolio_value_after": 100000.0
+          },
+          "token_totals": {
+            "input": 1724,
+            "output": 2259,
+            "latency_ms": 33866
+          }
+        }
+      ]
+    },
+    {
+      "pair": [
+        {
+          "cycle_id": "cycle_B_0000_AAPL_20260324_1020",
+          "title": "Highest groundedness score (7.5)",
+          "why_it_matters": "Well-grounded reasoning with strong evidence coverage.",
+          "analysts": [
+            {
+              "type": "news",
+              "recommendation": "BUY",
+              "confidence": 0.7,
+              "reasoning": "News analysis from 6 headlines: headlines",
+              "key_evidence": "[\"Apple (AAPL) Earnings Report Date | Nasdaq Skip to main content Nasdaq+ Weekly Macro+ Scorecard Market Activity U.S. Market Activity -> Stocks Options\", \"Power and Paradox: Value of Leading US Brands Rises to $6.44 Trillion as Global Trust Weakens\", \"Should You Buy Apple Stock Now or Wait for a Dip?\"]"
+            },
+            {
+              "type": "fundamentals",
+              "recommendation": "HOLD",
+              "confidence": 0.6,
+              "reasoning": "Fundamental analysis based on recent news context for AAPL",
+              "key_evidence": "[\"Limited fundamental data available\", \"Earnings context: headlines\"]"
+            },
+            {
+              "type": "technical",
+              "recommendation": "SELL",
+              "confidence": 0.75,
+              "reasoning": "Bearish MACD (-3.9010 below signal -3.2410) indicates downward momentum. Price $252.73 trades below SMA20 $258.28 and SMA50 $260.75, confirming downtrend. RSI(14)=42.60 neutral but not oversold. Position in middle BB ($243.64-$272.93) with low +0.49% change and ATR=5.44 supports selling pressure.",
+              "key_evidence": "[\"RSI(14)=42.60 (neutral, not oversold)\", \"MACD=-3.9010 vs signal=-3.2410 (bearish crossover)\", \"price $252.73 < SMA20 $258.28 / SMA50 $260.75 (below key MAs)\"]"
+            }
+          ],
+          "coordinator": {
+            "recommendation": "HOLD",
+            "confidence": 0.5,
+            "reasoning": "Three-way conflict rule: analysts disagree across all directions (BUY / HOLD / SELL), defaulting to HOLD.",
+            "weights": "{\"news\": 0.33, \"fundamentals\": 0.33, \"technical\": 0.34}",
+            "consensus": "1 BUY 1 HOLD 1 SELL"
+          },
+          "risk": {
+            "decision": "APPROVED",
+            "explanation": "AAPL purchase approved: position and sector limits have ample headroom, and 100% cash ensures minimum liquidity requirements are comfortably met.",
+            "checks": {
+              "position": 1,
+              "sector": 1,
+              "cash": 1
+            },
+            "trade_value": 10000.0,
+            "portfolio_value": 100000.0
+          },
+          "reflection": {
+            "groundedness_score": 7.5,
+            "evidence_coverage": 6.0,
+            "unsupported_claims": "[\"News analyst: BUY \\u2014 News analysis from 6 headlines\", \"Fundamentals: HOLD \\u2014 Fundamental analysis based on recent news context for AAPL\"]",
+            "suggestions": "[\"STRENGTH: Technical analysis is well-grounded with specific, quantifiable indicators (MACD, SMA20, SMA50, RSI) directly tied to evidence.\", \"STRENGTH: Coordinator correctly applies three-way conflict rule transparently.\", \"IMPROVEMENT: News analyst provides no specific evidence or reasoning from the 6 headlines to justify BUY rating.\", \"IMPROVEMENT: Fundamentals lacks any detailed analysis or metrics to support HOLD; 'recent news context' is vague.\", \"IMPROVEMENT: List only 5 headlines despite claim of 6; clarify discrepancy or provide all headlines used.\", \"IMPROVEMENT: Technical analysis cuts off mid-sentence ('Posit'); complete the reasoning.\"]",
+            "overall_quality": "medium"
+          },
+          "token_totals": {
+            "input": 1849,
+            "output": 805,
+            "latency_ms": 8784
+          }
+        },
+        {
+          "cycle_id": "cycle_A_0026_GOOGL_20260330_1200",
+          "title": "Lowest groundedness score (3.5)",
+          "why_it_matters": "Weak evidence coverage with unsupported claims.",
+          "analysts": [
+            {
+              "type": "news",
+              "recommendation": "BUY",
+              "confidence": 0.7,
+              "reasoning": "News analysis from 8 headlines: headlines",
+              "key_evidence": "[\"Alphabet (GOOGL) Stock Price & Overview Skip to main content Log In Sign Up Home Watchlist Stocks Stock ScreenerStock ExchangesComparison ToolEarnings\", \"Alphabet Inc. (GOOGL) Stock Price, News, Quote & History - Yahoo Finance Oops, something went wrong Skip to navigation Skip to main content Skip to ri\", \"Alphabet Inc. (GOOG) Stock Price, News, Quote & History - Yahoo Finance Oops, something went wrong Skip to navigation Skip to main content Skip to rig\"]"
+            },
+            {
+              "type": "fundamentals",
+              "recommendation": "HOLD",
+              "confidence": 0.6,
+              "reasoning": "Fundamental analysis based on recent news context for GOOGL",
+              "key_evidence": "[\"Limited fundamental data available\", \"Earnings context: headlines\"]"
+            },
+            {
+              "type": "technical",
+              "recommendation": "HOLD",
+              "confidence": 0.52,
+              "reasoning": "RSI=26.14 signals oversold conditions suggesting potential bounce, but MACD=-8.2688 vs signal=-5.4504 confirms strong bearish momentum. Price $275.26 is below both SMA20 $298.97 and SMA50 $312.30, indicating entrenched downtrend. Near BB lower $277.72 hints at support but no reversal confirmation yet. Wait for MACD crossover before entering long.",
+              "key_evidence": "[\"RSI=26.14 is deeply oversold (below 30), historically suggesting mean reversion potential but not a standalone buy signal\", \"MACD=-8.2688 below signal=-5.4504 with widening gap confirms persistent bearish momentum, no bullish crossover present\", \"Price $275.26 trades 7.9% below SMA20 $298.97 and 11.9% below SMA50 $312.30, both acting as overhead resistance in clear downtrend\"]"
+            }
+          ],
+          "coordinator": {
+            "recommendation": "HOLD",
+            "confidence": 0.3748,
+            "reasoning": "Weighted synthesis [BUY, HOLD, HOLD]: news(33%)\u00d70.70, fundamentals(33%)\u00d70.60, technical(34%)\u00d70.52. Winner: HOLD (score=0.375)",
+            "weights": "{\"news\": 0.33, \"fundamentals\": 0.33, \"technical\": 0.34}",
+            "consensus": "1 BUY 2 HOLD"
+          },
+          "risk": {
+            "decision": "APPROVED",
+            "explanation": "GOOGL position (0%) and sector (0%) are within limits, and cash (72.5%) exceeds the 5% minimum. All checks passed; trade approved.",
+            "checks": {
+              "position": 1,
+              "sector": 1,
+              "cash": 1
+            },
+            "trade_value": 11032.943558502198,
+            "portfolio_value": 110329.43558502197
+          },
+          "reflection": {
+            "groundedness_score": 3.5,
+            "evidence_coverage": 2.5,
+            "unsupported_claims": "[\"News analyst BUY recommendation based on 8 headlines when only 5 headlines are listed, and none directly discuss GOOGL fundamentals or price catalysts\", \"Fundamentals HOLD based on 'recent news context' but no actual fundamental data (P/E, revenue, earnings) is cited\", \"News analysis derived from headlines about Micron and Marvell/Broadcom which are not GOOGL-related\", \"Coordinator weighted scores (news=0.70, fundamentals=0.60, technical=0.52) appear arbitrary with no derivation shown\", \"Risk decision APPROVED with no risk parameters, position sizing, stop-loss levels, or portfolio context provided\", \"BUY signal from news analyst contradicted by irrelevant headlines that contain no GOOGL-specific news\"]",
+            "suggestions": "[\"STRENGTH: Technical analysis includes specific quantitative indicators (RSI=26.14, MACD=-8.2688, SMA20=$298.97, SMA50=$312.30) that are concrete and verifiable\", \"STRENGTH: Coordinator transparently shows weighted synthesis methodology with explicit percentage weights\", \"STRENGTH: RSI oversold condition is correctly identified and appropriately caveated against bearish MACD momentum\", \"IMPROVEMENT: Headlines used are largely irrelevant to GOOGL (Micron, Marvell, Broadcom articles) \\u2014 news analyst should flag insufficient GOOGL-specific evidence rather than issuing a BUY\", \"IMPROVEMENT: Fundamental analysis must cite actual data points (earnings growth, revenue, margins, valuation multiples) rather than vague 'news context'\", \"IMPROVEMENT: The discrepancy between claimed 8 headlines and only 5 provided must be resolved for auditability\", \"IMPROVEMENT: Risk decision APPROVED lacks any supporting rationale \\u2014 position size, max loss threshold, and portfolio exposure should be documented\", \"IMPROVEMENT: News analyst confidence weight of 0.70 is unjustifiably high given the poor quality and irrelevance of available headlines\", \"IMPROVEMENT: Coordinator should penalize or flag when source evidence quality is low rather than proceeding with standard weights\"]",
+            "overall_quality": "low"
+          },
+          "token_totals": {
+            "input": 1557,
+            "output": 1444,
+            "latency_ms": 40318
+          }
+        }
+      ]
+    }
+  ]
+}
