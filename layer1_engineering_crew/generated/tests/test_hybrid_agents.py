@@ -42,7 +42,7 @@ def test_risk_manager_cash_reserve_triggers_veto(mock_paper_trader, mock_state):
     assert result.decision == "VETOED"
 
 def test_risk_manager_all_pass_returns_approved(mock_paper_trader, mock_state):
-    mock_paper_trader.get_current_positions_pct.return_value = 0.04
+    mock_paper_trader.get_current_positions_pct.return_value = 0.05
     mock_paper_trader.get_sector_exposure_pct.return_value = 0.20
     mock_paper_trader.get_cash_ratio.return_value = 0.20
     rm = RiskManager('TEST')

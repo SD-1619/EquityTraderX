@@ -59,7 +59,7 @@ class RiskManager:
         proposed_trade_value = portfolio_value * 0.10
         projected_pct = existing_pct + (proposed_trade_value / portfolio_value) if portfolio_value > 0 else existing_pct
 
-        position_check = projected_pct <= MAX_POSITION_PCT
+        position_check = projected_pct <= MAX_POSITION_PCT + 1e-9
         sector_check   = sector_pct   <= MAX_SECTOR_PCT
         cash_check     = cash_pct     >= MIN_CASH_PCT
         all_pass       = position_check and sector_check and cash_check

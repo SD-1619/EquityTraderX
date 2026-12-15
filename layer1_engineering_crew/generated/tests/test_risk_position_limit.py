@@ -56,3 +56,23 @@ def test_4pct_existing_plus_10pct_trade_approved(temp_db):
     review = rm.review(_make_state())
     assert review.decision == "APPROVED"
     assert review.position_check is True
+
+
+def test_5pct_existing_plus_10pct_trade_exactly_15pct_approved(temp_db):
+    """5% existing + 10% proposed = exactly 15% projected → APPROVED (at the limit)."""
+    # 28 shares * $175.20 = $4,905.60; total_value = $98,112.00
+    # existing_pct = 4905.60 / 98112.0 = 0.05 exactly
+    # proposed = 98112.0 * 0.10 = 9811.20
+    # projected = 0.05 + 0.10 = 0.15 (floats: 0.15000000000000002)
+    # With the 1e-9 tolerance this is APPROVED.
+    temp_db.save_portfolio_state('TEST', {
+        'cash': 93206.40,
+        'positions': {'AAPL': {'quantity': 28, 'avg_price': 175.20}},
+        'total_value': 98112.0,
+        'cycle_counter': 0,
+        'sector_exposures': {},
+    })
+    rm = RiskManager('TEST')
+    review = rm.review(_make_state())
+    assert review.decision == "APPROVED"
+    assert review.position_check is True
