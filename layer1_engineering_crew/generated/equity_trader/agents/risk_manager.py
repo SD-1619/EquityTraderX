@@ -49,23 +49,24 @@ class RiskManager:
         # --- PYTHON RULES (authoritative) ---
         if self.paper_trader is not None:
             portfolio_value = self.paper_trader.get_portfolio_value()
-            position_pct    = self.paper_trader.get_current_positions_pct(ticker)
+            existing_pct    = self.paper_trader.get_current_positions_pct(ticker)
             sector_pct      = self.paper_trader.get_sector_exposure_pct(sector)
             cash_pct        = self.paper_trader.get_cash_ratio()
         else:
             portfolio_value = 100000.0
-            position_pct, sector_pct, cash_pct = 0.0, 0.0, 1.0
+            existing_pct, sector_pct, cash_pct = 0.0, 0.0, 1.0
 
-        position_check = position_pct <= MAX_POSITION_PCT
+        proposed_trade_value = portfolio_value * 0.10
+        projected_pct = existing_pct + (proposed_trade_value / portfolio_value) if portfolio_value > 0 else existing_pct
+
+        position_check = projected_pct <= MAX_POSITION_PCT
         sector_check   = sector_pct   <= MAX_SECTOR_PCT
         cash_check     = cash_pct     >= MIN_CASH_PCT
         all_pass       = position_check and sector_check and cash_check
 
-        proposed_trade_value = portfolio_value * 0.10
-
         # --- LLM explanation (non-authoritative) ---
         explanation = self._generate_explanation(
-            ticker, position_pct, sector_pct, cash_pct,
+            ticker, projected_pct, sector_pct, cash_pct,
             position_check, sector_check, cash_check, all_pass,
             cycle_id=cycle_id, config_name=config_name,
         )
@@ -75,7 +76,7 @@ class RiskManager:
 
         logger.info(
             f"RiskManager {ticker}: {decision} "
-            f"(pos={position_pct:.1%}, sector={sector_pct:.1%}, cash={cash_pct:.1%})"
+            f"(projected_pos={projected_pct:.1%}, sector={sector_pct:.1%}, cash={cash_pct:.1%})"
         )
         return RiskReview(
             decision=decision,

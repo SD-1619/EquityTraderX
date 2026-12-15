@@ -68,14 +68,28 @@ Output ONLY valid JSON:
                 latency_ms=latency_ms, success=1,
             )
 
-            output_dict = {
-                "recommendation": "HOLD",
-                "confidence": 0.6,
-                "reasoning": f"Fundamental analysis based on recent news context for {ticker}",
-                "key_evidence": ["Limited fundamental data available", f"Earnings context: {research.earnings_context}"]
-            }
-            logger.info(f"Fundamentals analysis {ticker}: {output_dict['recommendation']}")
-            return AnalystOutput(**output_dict)
+            import json as _json, re
+            m = re.search(r'\{[^{}]*"recommendation"[^{}]*\}', response.content, re.DOTALL)
+            if m:
+                d = _json.loads(m.group())
+                rec = d.get("recommendation", "HOLD").upper()
+                if rec not in ("BUY", "SELL", "HOLD"):
+                    rec = "HOLD"
+                out = AnalystOutput(
+                    recommendation=rec,
+                    confidence=float(d.get("confidence", 0.6)),
+                    reasoning=str(d.get("reasoning", f"Fundamentals for {ticker}"))[:500],
+                    key_evidence=list(d.get("key_evidence", []))
+                )
+                logger.info(f"Fundamentals analysis {ticker}: {out.recommendation}")
+                return out
+
+            logger.warning(f"Fundamentals analyst: no JSON in LLM response for {ticker}")
+            return AnalystOutput(
+                recommendation="HOLD", confidence=0.0,
+                reasoning=f"LLM output could not be parsed for {ticker}",
+                key_evidence=[]
+            )
 
         except Exception as e:
             logger.error(f"Fundamentals analyst failed: {e}")
