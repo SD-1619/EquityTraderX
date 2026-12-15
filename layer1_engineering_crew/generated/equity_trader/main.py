@@ -6,7 +6,7 @@ import logging
 import yaml
 from pathlib import Path
 from dotenv import load_dotenv
-load_dotenv(Path(__file__).parent.parent / ".env", override=True)
+load_dotenv(Path(__file__).parent.parent / ".env")
 
 # Ensure the generated/ directory is on sys.path when run directly
 _generated_dir = Path(__file__).parent.parent

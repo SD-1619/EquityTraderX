@@ -93,3 +93,49 @@ def demo_mode_fixture(tmp_path):
     demo_dir.mkdir()
     (demo_dir / "AAPL_20250317.json").write_text('{"ohlcv": {}, "technicals": {}}')
     return str(demo_dir)
+
+
+# ---------------------------------------------------------------------------
+# Fake LLM — deterministic, zero-network replacement for all agents
+# ---------------------------------------------------------------------------
+class _FakeLLMResponse:
+    def __init__(self, content):
+        self.content = content
+        self.usage_metadata = {'input_tokens': 10, 'output_tokens': 20}
+
+
+class _FakeLLM:
+    def invoke(self, prompt):
+        p = str(prompt).lower()
+        if 'fundamentals analyst' in p:
+            content = '{"recommendation": "HOLD", "confidence": 0.6, "reasoning": "Fake fundamentals analysis", "key_evidence": ["P/E in line"]}'
+        elif 'news analyst' in p:
+            content = 'Positive outlook based on recent earnings data.'
+        elif 'technical analyst' in p:
+            content = '{"recommendation": "BUY", "confidence": 0.7, "reasoning": "RSI oversold at 35", "key_evidence": ["RSI=35"]}'
+        elif 'risk manager' in p:
+            content = 'All risk checks passed for the trade.'
+        elif 'groundedness_score' in p or 'evaluate this trading cycle' in p:
+            content = '{"groundedness_score": 7.0, "evidence_coverage": 6.0, "overall_quality": "medium", "unsupported_claims": [], "suggestions": ["STRENGTH: Good coverage"]}'
+        else:
+            content = 'Mock LLM response.'
+        return _FakeLLMResponse(content)
+
+
+def _fake_build_llm(model=None, temperature=None):
+    return _FakeLLM()
+
+
+@pytest.fixture(autouse=True)
+def _mock_all_llms(monkeypatch):
+    """Patch build_llm in every module that imports it — no test ever reaches a real LLM."""
+    for target in [
+        'equity_trader.utils.llm_factory.build_llm',
+        'equity_trader.agents.fundamentals_analyst.build_llm',
+        'equity_trader.agents.news_analyst.build_llm',
+        'equity_trader.agents.technical_analyst.build_llm',
+        'equity_trader.agents.risk_manager.build_llm',
+        'equity_trader.agents.reflection_agent.build_llm',
+        'equity_trader.utils.health_check.build_llm',
+    ]:
+        monkeypatch.setattr(target, _fake_build_llm)
