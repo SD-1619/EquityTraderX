@@ -27,6 +27,9 @@ st.markdown("""
 </style>
 """, unsafe_allow_html=True)
 
+from dashboard.state import render_demo_banner
+render_demo_banner()
+
 # ── Sidebar navigation ──────────────────────────────────────────────────────
 st.sidebar.title("EquityTraderX 📈")
 st.sidebar.markdown("---")

@@ -9,6 +9,8 @@ import plotly.graph_objects as go
 
 st.set_page_config(page_title="A/B/C Comparison | EquityTraderX", layout="wide")
 st.title("📊 A/B/C Config Comparison")
+from dashboard.state import render_demo_banner
+render_demo_banner()
 
 try:
     from dashboard.state import get_recent_portfolio_snapshots, get_recent_cycles, get_system_stats
@@ -134,6 +136,38 @@ try:
         st.info(
             "No evaluation report found. Run: `python run_evaluation.py --configs A,B,C` "
             "from the `generated/` directory to generate metrics."
+        )
+
+    # ── Sample-size caption and baselines from extras ─────────────────────
+    _extras = _report_data.get('extras', {}) if '_report_data' in dir() else {}
+    if _extras:
+        _per_cfg = _extras.get('per_config', {})
+        _baselines = _extras.get('baselines', {})
+        # Pick representative sample sizes (they are the same across configs)
+        _first_cfg = next(iter(_per_cfg.values()), {})
+        _n_sharpe = _first_cfg.get('n_cycle_returns', '?')
+        _n_alpha = _first_cfg.get('n_alpha_days', '?')
+        st.caption(
+            f"Sharpe is annualized from {_n_sharpe} twenty-minute cycle returns, "
+            f"and alpha uses {_n_alpha} daily SPY returns. "
+            "With a 5-day window, these numbers are not statistically meaningful. "
+            f"Results come from the code tagged `{_extras.get('generated_from_tag', 'unknown')}`."
+        )
+        if _baselines:
+            _spy_ret = _baselines.get('spy_buy_hold_return', 0)
+            _ew_ret = _baselines.get('equal_weight_buy_hold_return', 0)
+            st.caption(
+                f"Baselines over the same window: SPY buy-and-hold {_spy_ret:.2%}, "
+                f"equal-weight 8-ticker buy-and-hold {_ew_ret:.2%}."
+            )
+
+    with st.expander("Known issues in the experiment version"):
+        st.markdown(
+            "1. The fundamentals analyst ignored its LLM response and always returned "
+            "HOLD with confidence 0.60. Decisions effectively came from 2 analysts.\n"
+            "2. The risk check ignored existing holdings when evaluating a new trade, "
+            "so some positions went above the 15% single-position limit.\n\n"
+            "Both are fixed in later commits."
         )
 
 except Exception as e:

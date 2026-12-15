@@ -10,6 +10,8 @@ import os
 
 st.set_page_config(page_title="API Monitor", page_icon="📊", layout="wide")
 st.title("📊 API Monitor")
+from dashboard.state import render_demo_banner
+render_demo_banner()
 
 # --- DB connection ---
 DB_PATH = os.getenv('EQUITYTRADERX_DB_PATH', str(Path(__file__).parent.parent.parent / "data" / "equitytraderx.db"))

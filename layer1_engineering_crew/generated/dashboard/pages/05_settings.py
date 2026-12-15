@@ -1,10 +1,15 @@
 """Settings page - view config, model assignments, risk limits"""
+import sys
+from pathlib import Path
+sys.path.insert(0, str(Path(__file__).parent.parent.parent))
+
 import streamlit as st
 import yaml
-from pathlib import Path
 
 st.set_page_config(page_title="Settings | EquityTraderX", layout="wide")
 st.title("⚙️ Settings")
+from dashboard.state import render_demo_banner, is_demo_mode
+render_demo_banner()
 
 # ── Config files ──────────────────────────────────────────────────────────────
 def _load_yaml(path: str) -> dict:
@@ -72,24 +77,27 @@ with tab3:
 with tab4:
     st.subheader("Environment Variables")
     import os
-    env_vars = [
-        ('ANTHROPIC_API_KEY',  'Claude models'),
-        ('OPENAI_API_KEY',     'OpenAI models'),
-        ('GOOGLE_API_KEY',     'Gemini models'),
-        ('BRAVE_SEARCH_API_KEY', 'Web search (optional)'),
-        ('FINNHUB_API_KEY',    'Earnings data (optional)'),
-    ]
-    rows = []
-    for var, desc in env_vars:
-        val = os.getenv(var, '')
-        rows.append({
-            'Variable': var,
-            'Status':   '✅ Set' if val else '❌ Missing',
-            'Purpose':  desc,
-        })
-    import pandas as pd
-    st.dataframe(pd.DataFrame(rows), use_container_width=True, hide_index=True)
-    st.caption("API keys are read from environment variables or .env file.")
+    if is_demo_mode():
+        st.caption("API keys are not needed to view this archived run.")
+    else:
+        env_vars = [
+            ('ANTHROPIC_API_KEY',  'Claude models'),
+            ('OPENAI_API_KEY',     'OpenAI models'),
+            ('GOOGLE_API_KEY',     'Gemini models'),
+            ('BRAVE_SEARCH_API_KEY', 'Web search (optional)'),
+            ('FINNHUB_API_KEY',    'Earnings data (optional)'),
+        ]
+        rows = []
+        for var, desc in env_vars:
+            val = os.getenv(var, '')
+            rows.append({
+                'Variable': var,
+                'Status':   '✅ Set' if val else '❌ Missing',
+                'Purpose':  desc,
+            })
+        import pandas as pd
+        st.dataframe(pd.DataFrame(rows), use_container_width=True, hide_index=True)
+        st.caption("API keys are read from environment variables or .env file.")
 
 # ── Database info ──────────────────────────────────────────────────────────────
 st.markdown("---")

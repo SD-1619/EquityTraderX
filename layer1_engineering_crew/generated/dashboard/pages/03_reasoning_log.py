@@ -8,6 +8,8 @@ import json
 
 st.set_page_config(page_title="Reasoning Log | EquityTraderX", layout="wide")
 st.title("📋 Reasoning Log")
+from dashboard.state import render_demo_banner
+render_demo_banner()
 
 config = st.sidebar.selectbox("Config", ["A", "B", "C"], key="rl_config")
 

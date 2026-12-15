@@ -9,6 +9,8 @@ import plotly.graph_objects as go
 
 st.set_page_config(page_title="Live Trading | EquityTraderX", layout="wide")
 st.title("🔴 Live Trading")
+from dashboard.state import render_demo_banner
+render_demo_banner()
 
 # Config selector
 config = st.sidebar.selectbox("Config", ["A", "B", "C"], key="lt_config")
@@ -18,16 +20,22 @@ try:
         read_simulation_status,
         get_recent_portfolio_snapshots,
         get_recent_trades,
+        is_demo_mode,
     )
 
     # ── Simulation status ───────────────────────────────────────────────────
     status_data = read_simulation_status(config)
     status = status_data.get('status', 'stopped')
-    status_colors = {'running': '🟢', 'paused': '🟡', 'stopped': '🔴'}
-    icon = status_colors.get(status, '⚪')
+    if is_demo_mode():
+        icon = '⚪'
+        status_label = 'ARCHIVED'
+    else:
+        status_colors = {'running': '🟢', 'paused': '🟡', 'stopped': '🔴'}
+        icon = status_colors.get(status, '⚪')
+        status_label = status.upper()
 
     col1, col2, col3 = st.columns(3)
-    col1.metric("Status", f"{icon} {status.upper()}")
+    col1.metric("Status", f"{icon} {status_label}")
     col2.metric("Config", config)
     last_cycle = status_data.get('last_cycle', 'None')
     col3.metric("Last Cycle", last_cycle[:30] if last_cycle else 'None')

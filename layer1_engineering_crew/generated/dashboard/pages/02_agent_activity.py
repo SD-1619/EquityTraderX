@@ -8,6 +8,8 @@ import pandas as pd
 
 st.set_page_config(page_title="Agent Activity | EquityTraderX", layout="wide")
 st.title("🤖 Agent Activity")
+from dashboard.state import render_demo_banner
+render_demo_banner()
 
 config = st.sidebar.selectbox("Config", ["All", "A", "B", "C"], key="aa_config")
 limit  = st.sidebar.slider("Max entries", 20, 200, 100, step=20, key="aa_limit")

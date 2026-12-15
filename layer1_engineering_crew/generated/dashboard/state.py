@@ -6,10 +6,37 @@ from pathlib import Path
 from dotenv import load_dotenv
 load_dotenv(Path(__file__).parent.parent / ".env")
 
+import os
 from typing import Dict, List, Any, Optional
 from equity_trader.database.db import SQLiteDatabase
 
 logger = logging.getLogger(__name__)
+
+REPO_URL = "https://github.com/SD-1619/EquityTraderX"
+DEMO_PAGE_URL = ""
+
+
+def is_demo_mode() -> bool:
+    if os.environ.get("ETX_DEMO_MODE") == "1":
+        return True
+    for key in ("XAI_API_KEY", "ANTHROPIC_API_KEY", "GOOGLE_API_KEY", "OPENAI_API_KEY"):
+        if os.environ.get(key, ""):
+            return False
+    return True
+
+
+def render_demo_banner():
+    if not is_demo_mode():
+        return
+    import streamlit as st
+    text = (
+        "**Archived run:** this dashboard replays the real data from the "
+        "March 24 to 30, 2026 experiment (3 configs, 90 cycles). "
+        f"Live trading is off. [Source code]({REPO_URL})"
+    )
+    if DEMO_PAGE_URL:
+        text += f" | [Project page]({DEMO_PAGE_URL})"
+    st.info(text)
 
 def read_simulation_status(config_name: str) -> Dict[str, str]:
     """CRITICAL: Reads data/control.json DIRECTLY per Sangram's blueprint.
