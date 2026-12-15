@@ -1,4 +1,8 @@
 """Live Trading page - portfolio value, recent trades, simulation status"""
+import sys
+from pathlib import Path
+sys.path.insert(0, str(Path(__file__).parent.parent.parent))
+
 import streamlit as st
 import pandas as pd
 import plotly.graph_objects as go

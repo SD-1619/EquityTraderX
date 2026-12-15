@@ -5,12 +5,13 @@ from pathlib import Path
 from dashboard.state import read_simulation_status, get_recent_activity
 
 def test_read_simulation_status_reads_control_json(tmp_path, monkeypatch):
-    # Create mock control.json relative to tmp_path, then chdir so Path("data/control.json") resolves correctly
-    monkeypatch.chdir(tmp_path)
+    # state.py resolves control.json relative to its own __file__; redirect that
+    import dashboard.state as _ds
     control_file = tmp_path / "data" / "control.json"
     control_file.parent.mkdir()
     control_data = {'A': {'status': 'running', 'last_cycle': 'cycle_A_0001', 'timestamp': '2023-01-01'}}
     control_file.write_text(json.dumps(control_data))
+    monkeypatch.setattr(_ds, '__file__', str(tmp_path / 'dashboard' / 'state.py'))
 
     # Verify reads JSON, not DB
     status = read_simulation_status('A')

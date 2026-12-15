@@ -16,7 +16,7 @@ _test_db_path: Optional[str] = None
 class SQLiteDatabase:
     def __init__(self, db_path: Optional[str] = None):
         if db_path is None:
-            db_path = _test_db_path or os.getenv('EQUITYTRADERX_DB_PATH', 'data/equitytraderx.db')
+            db_path = _test_db_path or os.getenv('EQUITYTRADERX_DB_PATH', str(Path(__file__).parent.parent.parent / 'data' / 'equitytraderx.db'))
         self.db_path = Path(db_path)
         self.db_path.parent.mkdir(parents=True, exist_ok=True)
         self._init_db()

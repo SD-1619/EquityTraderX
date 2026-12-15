@@ -16,7 +16,7 @@ def read_simulation_status(config_name: str) -> Dict[str, str]:
     Returns {'status': 'running|paused|stopped', 'last_cycle': str, 'timestamp': str}
     NEVER calls db.py for simulation status.
     """
-    control_file = Path("data/control.json")
+    control_file = Path(__file__).parent.parent / "data" / "control.json"
     if not control_file.exists():
         return {'status': 'stopped', 'last_cycle': '', 'timestamp': ''}
 
@@ -111,7 +111,7 @@ def get_cycle_details(cycle_id: str) -> Dict[str, Any]:
 
 
 def get_system_stats() -> Dict[str, Any]:
-    db_path = Path("data/equitytraderx.db")
+    db_path = Path(__file__).parent.parent / "data" / "equitytraderx.db"
     size_mb = db_path.stat().st_size / (1024 * 1024) if db_path.exists() else 0
 
     db = SQLiteDatabase()
