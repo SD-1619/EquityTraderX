@@ -222,6 +222,7 @@ def execution_node(state: TradingCycleState) -> Dict[str, Any]:
         coord = state['coordinator_output']
         
         price = state['market_data']['technical_indicators'].current_price
+        trader.mark_to_market({state['ticker']: price})
         portfolio_value = trader.get_portfolio_value()
         quantity = max(1, int((portfolio_value * 0.10) / price))  # 10% position sizing
         

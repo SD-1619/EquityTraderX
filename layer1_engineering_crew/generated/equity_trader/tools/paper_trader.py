@@ -22,26 +22,35 @@ class PaperTrader:
                 'positions': {},
                 'total_value': starting_capital,
                 'cycle_counter': 0,
-                'sector_exposures': {}
+                'sector_exposures': {},
+                'last_prices': {}
             }
             db.save_portfolio_state(config_name, self.state)
+        self.state.setdefault('last_prices', {})
         self._update_total_value()
         logger.info(f"PaperTrader initialized for {config_name}: ${self.state['total_value']:.2f}")
-    
+
     def _update_total_value(self):
         positions_value = sum(
-            data['quantity'] * data['avg_price']
+            data['quantity'] * self._get_current_price(ticker)
             for ticker, data in self.state['positions'].items()
             if data.get('quantity', 0) > 0
         )
         self.state['total_value'] = self.state['cash'] + positions_value
-    
+
     def _get_current_price(self, ticker: str) -> float:
-        """Mock current price - in production would fetch live"""
-        PRICES = {'AAPL': 175.20, 'MSFT': 420.15, 'GOOGL': 165.80, 'AMZN': 185.45, 
-                 'NVDA': 125.30, 'TSLA': 245.75, 'RIVN': 15.20, 'LCID': 2.85}
-        return PRICES.get(ticker, 100.0)
-    
+        """Last known price, falling back to the position's average cost."""
+        last = self.state['last_prices'].get(ticker)
+        if last is not None:
+            return last
+        return self.state['positions'][ticker]['avg_price']
+
+    def mark_to_market(self, prices: Dict[str, float]):
+        self.state['last_prices'].update(prices)
+        self._update_total_value()
+        self._update_sector_exposures()
+        self.db.save_portfolio_state(self.config_name, self.state)
+
     def _update_sector_exposures(self):
         exposures = {}
         for ticker, data in self.state['positions'].items():
@@ -60,14 +69,14 @@ class PaperTrader:
         self.state['cash'] -= cost
         
         if ticker in self.state['positions']:
-            self.state['positions'][ticker]['quantity'] += quantity
-            self.state['positions'][ticker]['avg_price'] = (
-                (self.state['positions'][ticker]['avg_price'] * self.state['positions'][ticker]['quantity'] + cost) /
-                self.state['positions'][ticker]['quantity']
-            )
+            pos = self.state['positions'][ticker]
+            old_qty = pos['quantity']
+            pos['avg_price'] = (old_qty * pos['avg_price'] + cost) / (old_qty + quantity)
+            pos['quantity'] = old_qty + quantity
         else:
             self.state['positions'][ticker] = {'quantity': quantity, 'avg_price': price}
-        
+        self.state['last_prices'][ticker] = price
+
         self._update_total_value()
         self._update_sector_exposures()
         self.db.save_portfolio_state(self.config_name, self.state)
@@ -87,10 +96,11 @@ class PaperTrader:
         proceeds = quantity * price
         self.state['cash'] += proceeds
         self.state['positions'][ticker]['quantity'] -= quantity
-        
+        self.state['last_prices'][ticker] = price
+
         if self.state['positions'][ticker]['quantity'] <= 0:
             del self.state['positions'][ticker]
-        
+
         self._update_total_value()
         self._update_sector_exposures()
         self.db.save_portfolio_state(self.config_name, self.state)
