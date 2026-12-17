@@ -31,34 +31,37 @@ flowchart LR
 
 3 configs ran side by side from March 24 to 30, 2026, with $100k each in paper money, for 30 cycles each across 8 tickers.
 
-| Config | Models | Return | Trades | Median cycle time | Groundedness (0-10) |
-|---|---|---|---|---|---|
-| A | All Claude Sonnet 4.6 | 10.33% | 2 | 32s | 5.32 |
-| B | All xAI Grok 4.1 Fast | **21.17%** | 6 | **13s** | **6.16** |
-| C | Mixed (Claude, Grok, Gemini 2.5 Pro) | 10.03% | 5 | 36s | 5.48 |
-| SPY buy and hold | n/a | -3.25% | n/a | n/a | n/a |
-| Equal-weight 8 tickers | n/a | -6.15% | n/a | n/a | n/a |
+| Config | Models | Return (market value) | Trades | Cash at end | Median cycle time | Groundedness (0-10) |
+|---|---|---|---|---|---|---|
+| A | All Claude Sonnet 4.6 | -1.77% | 2 | 81.5% | 32s | 5.32 |
+| B | All xAI Grok 4.1 Fast | -4.09% | 6 | 38.8% | **13s** | **6.16** |
+| C | Mixed (Claude, Grok, Gemini 2.5 Pro) | -3.25% | 5 | 52.3% | 36s | 5.48 |
+| SPY buy and hold | n/a | -3.25% | n/a | n/a | n/a | n/a |
+| Equal-weight 8 tickers | n/a | -6.15% | n/a | n/a | n/a | n/a |
+
+Returns value each config's holdings at the March 30 closing price.
 
 ![Portfolio value](docs/images/01_portfolio_value.png)
 
 **What we found**
-- Config B (all Grok) had the best return and was about 2.6x faster than A.
-- Gains came from a few positions, mostly EV stocks (RIVN, LCID), over just 5 days. This is not evidence that any config is a better trader.
+- It was a down week for the market, and all 3 configs lost money. Config A lost the least (-1.77%) and held the most cash at the end (81.5%), while B lost the most (-4.09%) and held the least (38.8%), so the ranking follows how much each config stayed in cash.
+- Config B (all Grok) was about 2.6x faster than A, made the most trades and had the highest groundedness, but it did not have the best return.
 - Agreement patterns and groundedness differ between configs (p = 0.0234 and 0.0009), but with 30 cycles per config these are early signals, not conclusions.
 - The system never decided to SELL, so it ran long-only.
-
-Sharpe ratios (13.48 / 19.42 / 13.23) are annualized from about 28 twenty-minute returns, so they are not meaningful as real-world numbers. More charts and the statistical tests are in the [notebook](analysis/equitytraderx_analysis.ipynb).
+- 5 trading days is too short to say any config is a better trader.
 
 ## Bugs I found after the run
 
-While auditing the results for this repo, I found 2 bugs in the generated code:
+While auditing the results for this repo, I found 4 bugs in the generated code:
 
-1. **The fundamentals analyst called the LLM but ignored the answer.** It always returned HOLD with 0.60 confidence, so decisions really came from 2 analysts, not 3.
-2. **The risk check ignored existing holdings.** It only looked at the current position, not the position after the new trade, so 4 of 13 trades took a stock above the 15% limit.
+1. **The paper trader's accounting was wrong.** Adding to a position inflated its average price, and positions were valued at that cost, not at market price. So the recorded returns (+10.33%, +21.17%, +10.03%) were artifacts. Valued at real closing prices, all 3 configs lost money. I found this by checking the recorded portfolio values against real closing prices.
+2. **The risk check ignored existing holdings**, so 4 of 13 trades took a stock above the 15% limit.
+3. **The risk and sector checks used hardcoded placeholder prices** instead of real market prices.
+4. **The fundamentals analyst called the LLM but ignored the answer.** It always returned HOLD with 0.60 confidence, so decisions really came from 2 analysts, not 3.
 
-Both are fixed, with tests. The results above come from the code tagged [`experiment-2026-03`](https://github.com/SD-1619/EquityTraderX/tree/experiment-2026-03), which is the version that actually ran.
+All 4 are fixed, with tests. The data above comes from the code tagged [`experiment-2026-03`](https://github.com/SD-1619/EquityTraderX/tree/experiment-2026-03), which is the version that actually ran, and the returns are recomputed at market prices.
 
-![Risk audit](docs/images/07_risk_audit.png)
+![Recorded vs market value](docs/images/01b_recorded_vs_market.png)
 
 ## Repo layout
 
@@ -72,7 +75,7 @@ layer1_engineering_crew/
     ├── dashboard/        # Streamlit dashboard (6 pages)
     ├── data/             # SQLite results DB + stored market prices
     ├── outputs/          # Evaluation results
-    └── tests/            # 81 tests, all run offline
+    └── tests/            # 86 tests, all run offline
 analysis/                 # Jupyter notebook + requirements
 docs/images/              # Charts and screenshots
 ```
