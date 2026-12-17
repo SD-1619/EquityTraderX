@@ -156,25 +156,25 @@ def build_groundedness(conn):
 
 def build_risk_audit(conn):
     trades = conn.execute(
-        "SELECT config_name, cycle_id, ticker, quantity, price, total_value, portfolio_value_after FROM trades ORDER BY id"
+        "SELECT t.config_name, t.cycle_id, t.ticker, t.quantity, t.price, t.total_value, "
+        "c.timestamp FROM trades t JOIN cycles c ON t.cycle_id = c.cycle_id ORDER BY t.id"
     ).fetchall()
     audit = []
-    for cfg, cid, ticker, qty, price, tv, pva in trades:
-        rv = conn.execute(
-            "SELECT portfolio_value, trade_value FROM risk_reviews WHERE cycle_id = ?", (cid,)
-        ).fetchone()
-        pv = rv[0] if rv else 100000
+    for cfg, cid, ticker, qty, price, tv, cycle_ts in trades:
+        cycle_ts_norm = cycle_ts.replace("T", " ")
         snap = conn.execute(
-            "SELECT positions FROM portfolio_snapshots "
-            "WHERE config_name = ? AND created_at < (SELECT timestamp FROM cycles WHERE cycle_id = ?) "
+            "SELECT total_value, positions FROM portfolio_snapshots "
+            "WHERE config_name = ? AND REPLACE(created_at, 'T', ' ') < ? "
             "ORDER BY id DESC LIMIT 1",
-            (cfg, cid),
+            (cfg, cycle_ts_norm),
         ).fetchone()
-        existing_value = 0
         if snap:
-            positions = json.loads(snap[0])
-            if ticker in positions:
-                existing_value = positions[ticker]["quantity"] * price
+            pv = snap[0]
+            positions = json.loads(snap[1])
+            existing_value = positions.get(ticker, {}).get("quantity", 0) * price
+        else:
+            pv = 100000
+            existing_value = 0
         existing_pct = existing_value / pv if pv > 0 else 0
         new_pct = tv / pv if pv > 0 else 0
         projected_pct = existing_pct + new_pct

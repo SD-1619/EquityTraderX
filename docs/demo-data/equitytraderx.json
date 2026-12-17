@@ -1472,117 +1472,117 @@
       "config": "B",
       "cycle_id": "cycle_B_0003_AMZN_20260324_1320",
       "ticker": "AMZN",
-      "existing_pct": 0.0993,
+      "existing_pct": 0.0,
       "new_pct": 0.0993,
-      "projected_pct": 0.1986,
-      "over_limit": true
+      "projected_pct": 0.0993,
+      "over_limit": false
     },
     {
       "config": "C",
       "cycle_id": "cycle_C_0003_AMZN_20260324_1340",
       "ticker": "AMZN",
-      "existing_pct": 0.0996,
+      "existing_pct": 0.0,
       "new_pct": 0.0996,
-      "projected_pct": 0.1991,
-      "over_limit": true
+      "projected_pct": 0.0996,
+      "over_limit": false
     },
     {
       "config": "A",
       "cycle_id": "cycle_A_0006_RIVN_20260325_1000",
       "ticker": "RIVN",
-      "existing_pct": 0.0999,
+      "existing_pct": 0.0,
       "new_pct": 0.0999,
-      "projected_pct": 0.1998,
-      "over_limit": true
+      "projected_pct": 0.0999,
+      "over_limit": false
     },
     {
       "config": "B",
       "cycle_id": "cycle_B_0006_RIVN_20260325_1020",
       "ticker": "RIVN",
-      "existing_pct": 0.0999,
+      "existing_pct": 0.0,
       "new_pct": 0.0999,
-      "projected_pct": 0.1997,
-      "over_limit": true
+      "projected_pct": 0.0999,
+      "over_limit": false
     },
     {
       "config": "C",
       "cycle_id": "cycle_C_0006_RIVN_20260325_1040",
       "ticker": "RIVN",
-      "existing_pct": 0.0999,
+      "existing_pct": 0.0,
       "new_pct": 0.0999,
-      "projected_pct": 0.1997,
-      "over_limit": true
+      "projected_pct": 0.0999,
+      "over_limit": false
     },
     {
       "config": "B",
       "cycle_id": "cycle_B_0007_LCID_20260325_1120",
       "ticker": "LCID",
-      "existing_pct": 0.0999,
+      "existing_pct": 0.0,
       "new_pct": 0.0999,
-      "projected_pct": 0.1998,
-      "over_limit": true
+      "projected_pct": 0.0999,
+      "over_limit": false
     },
     {
       "config": "C",
       "cycle_id": "cycle_C_0007_LCID_20260325_1140",
       "ticker": "LCID",
-      "existing_pct": 0.1,
+      "existing_pct": 0.0,
       "new_pct": 0.1,
-      "projected_pct": 0.1999,
-      "over_limit": true
+      "projected_pct": 0.1,
+      "over_limit": false
     },
     {
       "config": "C",
       "cycle_id": "cycle_C_0009_MSFT_20260325_1340",
       "ticker": "MSFT",
-      "existing_pct": 0.0966,
+      "existing_pct": 0.0,
       "new_pct": 0.0966,
-      "projected_pct": 0.1932,
-      "over_limit": true
+      "projected_pct": 0.0966,
+      "over_limit": false
     },
     {
       "config": "B",
       "cycle_id": "cycle_B_0011_AMZN_20260325_1520",
       "ticker": "AMZN",
-      "existing_pct": 0.2009,
+      "existing_pct": 0.1015,
       "new_pct": 0.0994,
-      "projected_pct": 0.3003,
+      "projected_pct": 0.2009,
       "over_limit": true
     },
     {
       "config": "A",
       "cycle_id": "cycle_A_0014_RIVN_20260326_1200",
       "ticker": "RIVN",
-      "existing_pct": 0.1966,
+      "existing_pct": 0.0967,
       "new_pct": 0.0999,
-      "projected_pct": 0.2965,
+      "projected_pct": 0.1966,
       "over_limit": true
     },
     {
       "config": "B",
       "cycle_id": "cycle_B_0014_RIVN_20260326_1220",
       "ticker": "RIVN",
-      "existing_pct": 0.1872,
+      "existing_pct": 0.0872,
       "new_pct": 0.1,
-      "projected_pct": 0.2872,
+      "projected_pct": 0.1872,
       "over_limit": true
     },
     {
       "config": "B",
       "cycle_id": "cycle_B_0025_MSFT_20260330_1120",
       "ticker": "MSFT",
-      "existing_pct": 0.0989,
+      "existing_pct": 0.0,
       "new_pct": 0.0989,
-      "projected_pct": 0.1977,
-      "over_limit": true
+      "projected_pct": 0.0989,
+      "over_limit": false
     },
     {
       "config": "C",
       "cycle_id": "cycle_C_0025_MSFT_20260330_1140",
       "ticker": "MSFT",
-      "existing_pct": 0.1927,
+      "existing_pct": 0.0945,
       "new_pct": 0.0982,
-      "projected_pct": 0.2908,
+      "projected_pct": 0.1927,
       "over_limit": true
     }
   ],
