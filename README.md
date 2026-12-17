@@ -50,6 +50,8 @@ Returns value each config's holdings at the March 30 closing price.
 - The system never decided to SELL, so it ran long-only.
 - 5 trading days is too short to say any config is a better trader.
 
+More charts and the statistical tests are in the [analysis notebook](analysis/equitytraderx_analysis.ipynb).
+
 ## Bugs I found after the run
 
 While auditing the results for this repo, I found 4 bugs in the generated code:
