@@ -65,7 +65,7 @@ try:
             font=dict(color='#fafafa'),
             xaxis=dict(gridcolor='#2d2d2d', title='Trading day (close)', type='category'),
             yaxis=dict(gridcolor='#2d2d2d', tickprefix='$'),
-            legend=dict(bgcolor='#1c1f26'),
+            legend=dict(bgcolor='#1c1f26', font=dict(color='#fafafa')),
             height=300,
             margin=dict(l=0, r=0, t=20, b=0),
         )
@@ -96,7 +96,7 @@ try:
             font=dict(color='#fafafa'),
             xaxis=dict(gridcolor='#2d2d2d'),
             yaxis=dict(gridcolor='#2d2d2d', tickprefix='$'),
-            legend=dict(bgcolor='#1c1f26'),
+            legend=dict(bgcolor='#1c1f26', font=dict(color='#fafafa')),
             height=300,
             margin=dict(l=0, r=0, t=20, b=0),
         )

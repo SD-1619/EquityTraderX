@@ -51,20 +51,21 @@ try:
 
     colors = {'A': '#00c853', 'B': '#64b5f6', 'C': '#ffb74d'}
     mv = get_market_value_series()
+    SHORT_LABELS = {'A': 'A: All Claude', 'B': 'B: All Grok', 'C': 'C: Mixed'}
 
     if mv:
         for cfg in configs:
             fig.add_trace(go.Scatter(
                 x=mv['labels'], y=mv['series'][cfg], mode='lines+markers',
-                name=CONFIG_LABELS[cfg], line=dict(color=colors[cfg], width=2),
+                name=SHORT_LABELS[cfg], line=dict(color=colors[cfg], width=2),
             ))
         fig.add_trace(go.Scatter(
-            x=mv['labels'], y=mv['series']['SPY'], mode='lines', name='SPY buy and hold',
+            x=mv['labels'], y=mv['series']['SPY'], mode='lines', name='SPY',
             line=dict(color='#bdbdbd', width=2, dash='dash'), connectgaps=False,
         ))
         fig.add_trace(go.Scatter(
             x=mv['labels'], y=mv['series']['equal_weight'], mode='lines',
-            name='Equal-weight 8 tickers', line=dict(color='#9e9e9e', width=2, dash='dot'),
+            name='Equal-weight 8', line=dict(color='#9e9e9e', width=2, dash='dot'),
         ))
         fig.update_layout(
             paper_bgcolor='#0e1117',
@@ -72,7 +73,7 @@ try:
             font=dict(color='#fafafa'),
             xaxis=dict(gridcolor='#2d2d2d', title='Trading day (close)', type='category'),
             yaxis=dict(gridcolor='#2d2d2d', tickprefix='$', title='Value (scaled to $100k start)'),
-            legend=dict(bgcolor='#1c1f26'),
+            legend=dict(bgcolor='#1c1f26', font=dict(color='#fafafa')),
             height=380,
         )
         st.plotly_chart(fig, use_container_width=True)
