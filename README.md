@@ -4,7 +4,7 @@
 
 Layer 1 is a CrewAI crew of 5 AI agents that wrote the whole trading system. Layer 2 is that system: an 11-node LangGraph pipeline where 3 analyst agents work in parallel, a coordinator combines their views, and a rule-based risk manager has the final say. We ran it for 5 trading days with 3 different LLM setups and compared them.
 
-**[Live dashboard](STREAMLIT_URL)** · **[Analysis notebook](analysis/equitytraderx_analysis.ipynb)** · Capstone for CIS 600 Applied Agentic AI Systems, Syracuse University (Spring 2026)
+**[Live dashboard](https://equitytraderx.streamlit.app/)** · **[Analysis notebook](analysis/equitytraderx_analysis.ipynb)** · Capstone for CIS 600 Applied Agentic AI Systems, Syracuse University (Spring 2026)
 
 ![Dashboard](docs/images/dashboard_home.png)
 
