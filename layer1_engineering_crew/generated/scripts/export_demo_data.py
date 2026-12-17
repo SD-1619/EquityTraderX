@@ -15,7 +15,7 @@ REPORT_PATH = GEN_DIR / "outputs" / "evaluation_report.json"
 OUT_DIR = Path(__file__).resolve().parents[3] / "docs" / "demo-data"
 
 CONFIGS = ["A", "B", "C"]
-CONFIG_MODELS = {"A": "Claude 3.5 Sonnet", "B": "xAI Grok-2", "C": "Mixed (Claude + Grok + Gemini)"}
+CONFIG_MODELS = {"A": "Claude Sonnet 4.6", "B": "xAI Grok 4.1 Fast", "C": "Mixed (Claude, Grok, Gemini 2.5 Pro)"}
 TICKERS_8 = ["AAPL", "AMZN", "GOOGL", "LCID", "MSFT", "NVDA", "RIVN", "TSLA"]
 
 
@@ -30,38 +30,29 @@ def build_meta():
     }
 
 
-def build_portfolio_series(conn, prices):
-    series = {}
-    snap_dates = conn.execute(
-        "SELECT MIN(SUBSTR(created_at,1,10)), MAX(SUBSTR(created_at,1,10)) FROM portfolio_snapshots"
-    ).fetchone()
+def build_portfolio_series(report):
+    """Daily market-value series (cash + holdings at each close), from build_results.py."""
+    daily = report["extras"]["daily_market_value"]
+    dates = daily["dates"]
+    return {k: [{"t": d, "value": v} for d, v in zip(dates, vals)]
+            for k, vals in daily.items() if k != "dates"}
+
+
+def build_recorded_vs_market(report):
+    """Recorded (cost-basis, affected by the accounting bug) vs market value, per config."""
+    extras = report["extras"]
+    dates = extras["recorded_daily_value"]["dates"]
+    out = {}
     for cfg in CONFIGS:
-        rows = conn.execute(
-            "SELECT created_at, total_value FROM portfolio_snapshots WHERE config_name = ? ORDER BY id ASC",
-            (cfg,),
-        ).fetchall()
-        series[cfg] = [{"t": r[0][:16], "value": round(r[1], 2)} for r in rows]
-
-    spy = prices[prices["ticker"] == "SPY"].sort_values("date")
-    spy_w = spy[(spy["date"] >= snap_dates[0]) & (spy["date"] <= snap_dates[1])]
-    if len(spy_w) >= 2:
-        scaled = (100000 * spy_w["close"].values / spy_w["close"].values[0]).tolist()
-        series["SPY"] = [{"t": d, "value": round(v, 2)} for d, v in zip(spy_w["date"].tolist(), scaled)]
-
-    ew_parts = []
-    for t in TICKERS_8:
-        sub = prices[prices["ticker"] == t].sort_values("date")
-        sub = sub[(sub["date"] >= snap_dates[0]) & (sub["date"] <= snap_dates[1])]
-        if len(sub) >= 2:
-            ew_parts.append(sub["close"].values / sub["close"].values[0])
-    if ew_parts:
-        min_len = min(len(s) for s in ew_parts)
-        ew_avg = (np.mean([s[:min_len] for s in ew_parts], axis=0) * 100000).tolist()
-        dates = prices[prices["ticker"] == TICKERS_8[0]].sort_values("date")
-        dates = dates[(dates["date"] >= snap_dates[0]) & (dates["date"] <= snap_dates[1])]["date"].tolist()[:min_len]
-        series["equal_weight"] = [{"t": d, "value": round(v, 2)} for d, v in zip(dates, ew_avg)]
-
-    return series
+        rec = extras["recorded_daily_value"][cfg]
+        mkt = extras["daily_market_value"][cfg]
+        out[cfg] = {
+            "recorded": [{"t": d, "value": v} for d, v in zip(dates, rec)],
+            "market": [{"t": d, "value": v} for d, v in zip(dates, mkt)],
+            "recorded_return": round(rec[-1] / 100000 - 1, 4),
+            "market_return": round(mkt[-1] / 100000 - 1, 4),
+        }
+    return out
 
 
 def build_funnel(conn):
@@ -297,7 +288,8 @@ def main():
     data = {
         "meta": build_meta(),
         "metrics": report,
-        "portfolio_series": build_portfolio_series(conn, prices),
+        "portfolio_series": build_portfolio_series(report),
+        "recorded_vs_market": build_recorded_vs_market(report),
         "funnel": build_funnel(conn),
         "analyst_mix": build_analyst_mix(conn),
         "agreement": build_agreement(conn),
