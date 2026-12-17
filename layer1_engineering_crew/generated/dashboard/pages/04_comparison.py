@@ -13,8 +13,9 @@ from dashboard.state import render_demo_banner
 render_demo_banner()
 
 try:
-    from dashboard.state import get_recent_portfolio_snapshots, get_recent_cycles, get_system_stats
-    from equity_trader.evaluation.comparator import ConfigComparator
+    from dashboard.state import (
+        get_recent_cycles, get_system_stats, get_market_value_series, load_evaluation_report,
+    )
 
     # ── System overview ────────────────────────────────────────────────────────
     stats = get_system_stats()
@@ -45,39 +46,42 @@ try:
     CONFIG_LABELS = _load_config_labels()
 
     # ── Portfolio value comparison chart ───────────────────────────────────────
-    st.subheader("Portfolio Value by Config")
+    st.subheader("Portfolio Value by Config (market value)")
     fig = go.Figure()
 
     colors = {'A': '#00c853', 'B': '#64b5f6', 'C': '#ffb74d'}
-    has_data = False
+    mv = get_market_value_series()
 
-    for cfg in configs:
-        snapshots = get_recent_portfolio_snapshots(cfg, limit=50)
-        if snapshots:
-            df = pd.DataFrame(snapshots)
+    if mv:
+        for cfg in configs:
             fig.add_trace(go.Scatter(
-                x=list(range(len(df))),
-                y=df['value'].tolist(),
-                mode='lines+markers',
-                name=CONFIG_LABELS[cfg],
-                line=dict(color=colors[cfg], width=2),
-                marker=dict(size=4),
+                x=mv['labels'], y=mv['series'][cfg], mode='lines+markers',
+                name=CONFIG_LABELS[cfg], line=dict(color=colors[cfg], width=2),
             ))
-            has_data = True
-
-    if has_data:
+        fig.add_trace(go.Scatter(
+            x=mv['labels'], y=mv['series']['SPY'], mode='lines', name='SPY buy and hold',
+            line=dict(color='#bdbdbd', width=2, dash='dash'), connectgaps=False,
+        ))
+        fig.add_trace(go.Scatter(
+            x=mv['labels'], y=mv['series']['equal_weight'], mode='lines',
+            name='Equal-weight 8 tickers', line=dict(color='#9e9e9e', width=2, dash='dot'),
+        ))
         fig.update_layout(
             paper_bgcolor='#0e1117',
             plot_bgcolor='#1c1f26',
             font=dict(color='#fafafa'),
-            xaxis=dict(gridcolor='#2d2d2d', title='Cycle'),
-            yaxis=dict(gridcolor='#2d2d2d', tickprefix='$', title='Portfolio Value'),
+            xaxis=dict(gridcolor='#2d2d2d', title='Trading day (close)', type='category'),
+            yaxis=dict(gridcolor='#2d2d2d', tickprefix='$', title='Value (scaled to $100k start)'),
             legend=dict(bgcolor='#1c1f26'),
-            height=350,
+            height=380,
         )
         st.plotly_chart(fig, use_container_width=True)
+        st.caption(
+            "Cash after the trades so far plus holdings at each day's closing price. "
+            "Baselines start at the March 24 close."
+        )
     else:
-        st.info("No portfolio data yet. Run trading cycles to see comparison.")
+        st.info("No market-value results found. Run scripts/build_results.py to generate them.")
 
     st.markdown("---")
 
@@ -95,79 +99,52 @@ try:
     st.markdown("---")
     st.subheader("Evaluation Metrics")
 
-    import json
-    from pathlib import Path
+    _report_data = load_evaluation_report()
+    _configs_data = _report_data.get('comparison', {}).get('configs', {})
+    _extras = _report_data.get('extras', {})
 
-    _outputs_dir = Path(__file__).parent.parent.parent / "outputs"
-    _json_report = _outputs_dir / "evaluation_report.json"
-    _md_report   = _outputs_dir / "comparison_report.md"
-
-    if _json_report.exists():
-        try:
-            _report_data = json.loads(_json_report.read_text(encoding='utf-8'))
-            _configs_data = _report_data.get('comparison', {}).get('configs', {})
-            _winner = _report_data.get('comparison', {}).get('winner', '')
-            if _configs_data:
-                metrics_rows = []
-                for cfg_name, metrics in _configs_data.items():
-                    winner_marker = " [WINNER]" if cfg_name == _winner else ""
-                    metrics_rows.append({
-                        'Config':        f"Config {cfg_name}{winner_marker}",
-                        'Total Return':  f"{metrics.get('total_return', 0):.2%}",
-                        'Sharpe Ratio':  f"{metrics.get('sharpe_ratio', 0):.3f}",
-                        'Alpha':         f"{metrics.get('alpha', 0):.4f}",
-                        'Avg Grounded':  f"{metrics.get('avg_groundedness', 0):.2f}",
-                        'Veto Rate':     f"{metrics.get('veto_rate', 0):.1%}",
-                    })
-                df_metrics = pd.DataFrame(metrics_rows)
-                st.dataframe(df_metrics, use_container_width=True, hide_index=True)
-                if _winner:
-                    st.success(f"Winner: Config {_winner} - {_report_data.get('comparison', {}).get('winner_reasoning', '')}")
-            else:
-                st.info("Evaluation report found but contains no config metrics.")
-        except Exception as _e:
-            st.warning(f"Could not parse evaluation_report.json: {_e}")
-    elif _md_report.exists():
-        try:
-            st.markdown(_md_report.read_text(encoding='utf-8'))
-        except Exception as _e:
-            st.warning(f"Could not read comparison_report.md: {_e}")
-    else:
-        st.info(
-            "No evaluation report found. Run: `python run_evaluation.py --configs A,B,C` "
-            "from the `generated/` directory to generate metrics."
-        )
-
-    # ── Sample-size caption and baselines from extras ─────────────────────
-    _extras = _report_data.get('extras', {}) if '_report_data' in dir() else {}
-    if _extras:
+    if _configs_data:
         _per_cfg = _extras.get('per_config', {})
         _baselines = _extras.get('baselines', {})
-        # Pick representative sample sizes (they are the same across configs)
-        _first_cfg = next(iter(_per_cfg.values()), {})
-        _n_sharpe = _first_cfg.get('n_cycle_returns', '?')
-        _n_alpha = _first_cfg.get('n_alpha_days', '?')
+        metrics_rows = []
+        for cfg_name, metrics in _configs_data.items():
+            metrics_rows.append({
+                'Config':           f"Config {cfg_name}",
+                'Return (market)':  f"{metrics.get('market_value_return', 0):.2%}",
+                'Trades':           str(_per_cfg.get(cfg_name, {}).get('n_trades', '')),
+                'Cash at end':      f"{metrics.get('ending_cash_pct', 0):.1%}",
+                'Avg Grounded':     f"{metrics.get('avg_groundedness', 0):.2f}",
+                'Veto Rate':        f"{metrics.get('veto_rate', 0):.1%}",
+            })
+        for label, key in (('SPY buy and hold', 'spy_buy_hold_return'),
+                           ('Equal-weight 8 tickers', 'equal_weight_buy_hold_return')):
+            metrics_rows.append({
+                'Config': label, 'Return (market)': f"{_baselines.get(key, 0):.2%}",
+                'Trades': 'n/a', 'Cash at end': 'n/a', 'Avg Grounded': 'n/a', 'Veto Rate': 'n/a',
+            })
+        st.dataframe(pd.DataFrame(metrics_rows), use_container_width=True, hide_index=True)
         st.caption(
-            f"Sharpe is annualized from {_n_sharpe} twenty-minute cycle returns, "
-            f"and alpha uses {_n_alpha} daily SPY returns. "
-            "With a 5-day window, these numbers are not statistically meaningful. "
+            "Returns value each config's holdings at the March 30 closing price. "
+            "It was a down week for the market. Five trading days is too short to say "
+            "any config is a better trader. "
             f"Results come from the code tagged `{_extras.get('generated_from_tag', 'unknown')}`."
         )
-        if _baselines:
-            _spy_ret = _baselines.get('spy_buy_hold_return', 0)
-            _ew_ret = _baselines.get('equal_weight_buy_hold_return', 0)
-            st.caption(
-                f"Baselines over the same window: SPY buy-and-hold {_spy_ret:.2%}, "
-                f"equal-weight 8-ticker buy-and-hold {_ew_ret:.2%}."
-            )
+    else:
+        st.info("No evaluation report found. Run scripts/build_results.py to generate it.")
 
     with st.expander("Known issues in the experiment version"):
         st.markdown(
-            "1. The fundamentals analyst ignored its LLM response and always returned "
-            "HOLD with confidence 0.60. Decisions effectively came from 2 analysts.\n"
+            "1. The paper trader's accounting was wrong. Adding to a position inflated its "
+            "average price, and positions were valued at that cost, not at market price. "
+            "The recorded returns were artifacts. The returns on this page are recomputed "
+            "at real closing prices.\n"
             "2. The risk check ignored existing holdings when evaluating a new trade, "
-            "so some positions went above the 15% single-position limit.\n\n"
-            "Both are fixed in later commits."
+            "so some positions went above the 15% single-position limit.\n"
+            "3. The risk and sector checks used hardcoded placeholder prices instead of "
+            "real market prices.\n"
+            "4. The fundamentals analyst ignored its LLM response and always returned "
+            "HOLD with confidence 0.60. Decisions effectively came from 2 analysts.\n\n"
+            "All 4 are fixed in later commits."
         )
 
 except Exception as e:

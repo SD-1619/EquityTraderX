@@ -38,6 +38,38 @@ def render_demo_banner():
         text += f" | [Project page]({DEMO_PAGE_URL})"
     st.info(text)
 
+EVAL_REPORT_PATH = Path(__file__).parent.parent / "outputs" / "evaluation_report.json"
+
+BUG_CAPTION = (
+    "Recorded value uses cost basis and is affected by the accounting bug. "
+    "See Comparison for market-value results."
+)
+
+
+def load_evaluation_report() -> Dict[str, Any]:
+    try:
+        return json.loads(EVAL_REPORT_PATH.read_text(encoding="utf-8"))
+    except Exception:
+        return {}
+
+
+def get_market_value_series() -> Dict[str, Any]:
+    """Daily market-value series: {'labels': [...], 'series': {name: [values]}, 'recorded': {cfg: [values]}}.
+
+    Configs start at $100k before the first cycle; baselines start at the March 24 close.
+    """
+    extras = load_evaluation_report().get("extras", {})
+    daily = extras.get("daily_market_value", {})
+    if not daily:
+        return {}
+    dates = daily["dates"]
+    series = {k: v for k, v in daily.items() if k != "dates"}
+    series = {k: ([100000.0] + v if k in ("A", "B", "C") else [None] + v) for k, v in series.items()}
+    recorded_raw = extras.get("recorded_daily_value", {})
+    recorded = {k: [100000.0] + v for k, v in recorded_raw.items() if k != "dates"}
+    return {"labels": ["Start"] + dates, "series": series, "recorded": recorded}
+
+
 def read_simulation_status(config_name: str) -> Dict[str, str]:
     """CRITICAL: Reads data/control.json DIRECTLY per Sangram's blueprint.
     Returns {'status': 'running|paused|stopped', 'last_cycle': str, 'timestamp': str}

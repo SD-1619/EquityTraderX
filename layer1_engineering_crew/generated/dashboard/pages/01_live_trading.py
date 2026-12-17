@@ -21,6 +21,8 @@ try:
         get_recent_portfolio_snapshots,
         get_recent_trades,
         is_demo_mode,
+        get_market_value_series,
+        BUG_CAPTION,
     )
 
     # ── Simulation status ───────────────────────────────────────────────────
@@ -45,9 +47,32 @@ try:
     # ── Portfolio value chart ───────────────────────────────────────────────
     st.subheader("Portfolio Value Over Time")
     snapshots = get_recent_portfolio_snapshots(config, limit=50)
+    mv = get_market_value_series() if is_demo_mode() else {}
 
-    if snapshots:
-        df = pd.DataFrame(snapshots)
+    if mv:
+        fig = go.Figure()
+        fig.add_trace(go.Scatter(
+            x=mv['labels'], y=mv['series'][config], mode='lines+markers',
+            name='Market value', line=dict(color='#00c853', width=2),
+        ))
+        fig.add_trace(go.Scatter(
+            x=mv['labels'], y=mv['recorded'][config], mode='lines',
+            name='Recorded (cost basis, wrong)', line=dict(color='#ff5252', width=1, dash='dash'),
+        ))
+        fig.update_layout(
+            paper_bgcolor='#0e1117',
+            plot_bgcolor='#1c1f26',
+            font=dict(color='#fafafa'),
+            xaxis=dict(gridcolor='#2d2d2d', title='Trading day (close)', type='category'),
+            yaxis=dict(gridcolor='#2d2d2d', tickprefix='$'),
+            legend=dict(bgcolor='#1c1f26'),
+            height=300,
+            margin=dict(l=0, r=0, t=20, b=0),
+        )
+        st.plotly_chart(fig, use_container_width=True)
+        st.caption(BUG_CAPTION)
+    elif snapshots:
+        df = pd.DataFrame(snapshots).iloc[::-1].reset_index(drop=True)
         fig = go.Figure()
         fig.add_trace(go.Scatter(
             x=list(range(len(df))),
