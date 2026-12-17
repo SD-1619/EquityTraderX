@@ -2,49 +2,49 @@
   "comparison": {
     "configs": {
       "A": {
-        "total_return": 0.1033,
-        "sharpe_ratio": 13.4759,
-        "alpha": 0.025232,
+        "market_value_return": -0.0177,
+        "recorded_return": 0.1033,
+        "ending_market_value": 98230.0,
+        "ending_cash_pct": 0.8146,
         "avg_groundedness": 5.3167,
         "veto_rate": 0.0333
       },
       "B": {
-        "total_return": 0.2117,
-        "sharpe_ratio": 19.4184,
-        "alpha": 0.052953,
+        "market_value_return": -0.0409,
+        "recorded_return": 0.2117,
+        "ending_market_value": 95912.59,
+        "ending_cash_pct": 0.3879,
         "avg_groundedness": 6.1567,
         "veto_rate": 0.0333
       },
       "C": {
-        "total_return": 0.1003,
-        "sharpe_ratio": 13.2321,
-        "alpha": 0.020478,
+        "market_value_return": -0.0325,
+        "recorded_return": 0.1003,
+        "ending_market_value": 96748.68,
+        "ending_cash_pct": 0.5229,
         "avg_groundedness": 5.4767,
         "veto_rate": 0.0
       }
     },
-    "winner": "B",
-    "winner_reasoning": "Best Sharpe ratio: 19.418"
+    "ranking_by_market_value_return": [
+      "A",
+      "C",
+      "B"
+    ]
   },
   "extras": {
     "per_config": {
       "A": {
         "n_trades": 2,
-        "n_cycles": 30,
-        "n_cycle_returns": 28,
-        "n_alpha_days": 4
+        "n_cycles": 30
       },
       "B": {
         "n_trades": 6,
-        "n_cycles": 30,
-        "n_cycle_returns": 28,
-        "n_alpha_days": 4
+        "n_cycles": 30
       },
       "C": {
         "n_trades": 5,
-        "n_cycles": 30,
-        "n_cycle_returns": 29,
-        "n_alpha_days": 4
+        "n_cycles": 30
       }
     },
     "baselines": {
@@ -53,6 +53,82 @@
       "start_date": "2026-03-24",
       "end_date": "2026-03-30"
     },
+    "daily_market_value": {
+      "dates": [
+        "2026-03-24",
+        "2026-03-25",
+        "2026-03-26",
+        "2026-03-27",
+        "2026-03-30"
+      ],
+      "A": [
+        100000.0,
+        99663.19,
+        99135.04,
+        98581.96,
+        98230.0
+      ],
+      "B": [
+        100017.04,
+        100008.27,
+        98415.09,
+        96571.07,
+        95912.59
+      ],
+      "C": [
+        99990.88,
+        99900.08,
+        98589.35,
+        97204.75,
+        96748.68
+      ],
+      "SPY": [
+        100000.0,
+        100557.27,
+        98761.45,
+        97077.38,
+        96752.81
+      ],
+      "equal_weight": [
+        100000.0,
+        100639.38,
+        97570.58,
+        94723.24,
+        93849.4
+      ]
+    },
+    "recorded_daily_value": {
+      "dates": [
+        "2026-03-24",
+        "2026-03-25",
+        "2026-03-26",
+        "2026-03-27",
+        "2026-03-30"
+      ],
+      "A": [
+        100000.0,
+        100000.0,
+        110329.44,
+        110329.44,
+        110329.44
+      ],
+      "B": [
+        100000.0,
+        109723.59,
+        121166.39,
+        121166.39,
+        121166.39
+      ],
+      "C": [
+        100000.0,
+        100000.0,
+        100000.0,
+        100000.0,
+        110029.96
+      ]
+    },
+    "valuation_note": "Market value = cash after trades so far + holdings at each day's close. Baselines are scaled to $100k at the March 24 close.",
+    "sharpe_alpha_removed": "Only 5 daily market values; not enough data. The earlier values came from cost-basis snapshots affected by the accounting bug.",
     "generated_from_tag": "experiment-2026-03"
   }
 }
