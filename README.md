@@ -25,7 +25,7 @@ flowchart LR
 ```
 
 - **Layer 1:** 5 crew agents (Lead on xAI Grok, Backend, Frontend and DevOps on Claude, Tester on Gemini) wrote Layer 2: 63 Python files, including 74 tests. The full crew run log is in [`layer1_engineering_crew/logs/`](layer1_engineering_crew/logs/).
-- **Layer 2:** each cycle picks a ticker, gathers prices and news, and runs 3 analysts in parallel (LangGraph `Send` API). The coordinator is plain Python: if the analysts split three ways, it holds. The risk manager is also plain Python and checks position size, sector exposure and cash. The LLM explains the decision, but Python enforces the rules. A reflection agent then scores how well the reasoning was backed by evidence.
+- **Layer 2:** each cycle picks a ticker, gathers prices and news, and runs 3 analysts in parallel (three graph edges into a merge node, with an `Annotated[list, add]` reducer so parallel writes don't overwrite each other). The coordinator is plain Python: if the analysts split three ways, it holds. The risk manager is also plain Python and checks position size, sector exposure and cash. The LLM explains the decision, but Python enforces the rules. A reflection agent then scores how well the reasoning was backed by evidence.
 
 ## The experiment
 
